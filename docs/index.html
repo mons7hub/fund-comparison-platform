@@ -2519,6 +2519,46 @@ function renderMgrCompare(){
   var companyRow=row("所属基金公司",list.map(function(m){return '<td>'+esc(m.company||"暂无数据")+'</td>';}).join(""));
   var tenureRow=numRow("从业年限",function(m){return m.tenureDays||null;},function(v){return tenureYears(v);});
   var bestRow=numRow("任期最佳回报",function(m){return parsePctStr(m.bestReturn);},function(v){return '<span class="'+pctClass(v)+'">'+fmtPct(v)+'</span>';});
+  /* ---- 经理实力：东方财富能力五维评分 + 代表基金任期超额 ---- */
+  var powers=list.map(function(m){return findManagerPower(m.id,m.repCode);});
+  var powerAvgRow=numRow("综合实力评分（东方财富）",function(m){
+    var pw=powers[list.indexOf(m)];
+    return (pw&&pw.powerAvg!==null&&pw.powerAvg!==undefined&&isFinite(pw.powerAvg))?Number(pw.powerAvg):null;
+  },function(v){return fmtNum(v,1)+" 分";});
+  var DIMS=["经验值","收益率","抗风险","稳定性","择时能力"];
+  var dimRows=DIMS.map(function(dim){
+    return numRow("实力 · "+dim,function(m){
+      var pw=powers[list.indexOf(m)];if(!pw||!pw.powerCats)return null;
+      var i=pw.powerCats.indexOf(dim);if(i<0)return null;
+      var v=Number(pw.powerData[i]);return isFinite(v)?v:null;
+    },function(v){
+      return '<span style="display:inline-block;vertical-align:middle;width:64px;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-right:7px"><i style="display:block;height:100%;width:'+Math.min(100,Math.max(0,v))+'%;background:var(--accent)"></i></span>'+fmtNum(v,0);
+    });
+  }).join("");
+  function profitVal(m,keyword){
+    var pw=powers[list.indexOf(m)];if(!pw||!pw.profitCats)return null;
+    for(var i=0;i<pw.profitCats.length;i++){
+      if(pw.profitCats[i].indexOf(keyword)>=0){var v=Number(pw.profitData[i]);return isFinite(v)?v:null;}
+    }
+    return null;
+  }
+  var repRow=numRow("代表基金任期收益",function(m){
+    var v=profitVal(m,"任期收益");if(v!==null)return v;
+    return parsePctStr(m.repReturn);
+  },function(v){return '<span class="'+pctClass(v)+'">'+fmtPct(v)+'</span>';});
+  var excessPeerRow=numRow("任期超额（对同类平均）",function(m){
+    var a=profitVal(m,"任期收益"),b=profitVal(m,"同类");
+    return (a===null||b===null)?null:(a-b);
+  },function(v){return '<span class="'+pctClass(v)+'">'+(v>0?"+":"")+fmtNum(v,2)+" 个百分点</span>";});
+  var excessIdxRow=numRow("任期超额（对沪深300）",function(m){
+    var a=profitVal(m,"任期收益"),b=profitVal(m,"沪深");
+    return (a===null||b===null)?null:(a-b);
+  },function(v){return '<span class="'+pctClass(v)+'">'+(v>0?"+":"")+fmtNum(v,2)+" 个百分点</span>";});
+  var avg1yRow=numRow("在管基金近1年平均收益",function(m){
+    var vals=m.fundCodes.map(function(c){var fd=cmpFundData(c);return (fd.syl1y===null||fd.syl1y===undefined)?null:fd.syl1y;}).filter(function(v){return v!==null&&isFinite(v);});
+    if(!vals.length)return null;
+    return vals.reduce(function(a,b){return a+b;},0)/vals.length;
+  },function(v){return '<span class="'+pctClass(v)+'">'+fmtPct(v)+'</span>';});
   var scaleRow=numRow("在管总规模",function(m){return parseScaleYi(m.scale);},function(v){return fmtNum(v,2)+" 亿元";});
   var countRow=row("在管基金数量",list.map(function(m){return '<td>'+m.fundCodes.length+' 只</td>';}).join(""));
   var styleRow=row("风格标签",list.map(function(m){
@@ -2543,9 +2583,9 @@ function renderMgrCompare(){
       +'<button class="btn small ghost" type="button" data-mgrrm="'+m.id+'">移出对比</button></td>';
   }).join(""));
   area.innerHTML='<div class="tablebox"><div class="table-scroll"><table class="mcmp"><thead>'+head+'</thead><tbody>'
-    +companyRow+tenureRow+bestRow+scaleRow+countRow+styleRow+fundsRow+footRow
+    +companyRow+powerAvgRow+dimRows+repRow+excessPeerRow+excessIdxRow+avg1yRow+tenureRow+bestRow+scaleRow+countRow+styleRow+fundsRow+footRow
     +'</tbody></table></div></div>'
-    +'<p class="legend">金色底 = 该行最优值。从业年限、任期最佳回报、在管规模与在管基金数来自东方财富 / 天天基金经理档案；在管基金的近 1 年 / 近 3 年收益取已载入的基金详情（净值实算）或排行口径，未载入详情的基金显示「暂无数据」，点基金名进详情页可直连查看。风格标签由代表基金的实算指标生成（年化波动 / 股票仓位 / 前十大重仓集中度），代表基金详情载入后自动补齐。过往收益不代表未来表现。</p>';
+    +'<p class="legend">金色底 = 该行最优值。综合实力评分与五维（经验值 / 收益率 / 抗风险 / 稳定性 / 择时能力）为东方财富公开评分，取自各经理代表基金详情，详情直连载入后自动补齐；任期超额 = 代表基金任期收益减同类平均 / 沪深300同期收益（东方财富任期收益公开统计）；在管基金近1年平均收益只统计已载入详情的基金，未载入的不计入。从业年限、任期最佳回报、在管规模与在管基金数来自东方财富 / 天天基金经理档案；在管基金的近 1 年 / 近 3 年收益取已载入的基金详情（净值实算）或排行口径，未载入详情的基金显示「暂无数据」，点基金名进详情页可直连查看。风格标签由代表基金的实算指标生成（年化波动 / 股票仓位 / 前十大重仓集中度），代表基金详情载入后自动补齐。过往收益不代表未来表现。</p>';
   area.querySelectorAll("[data-gofund]").forEach(function(b){b.addEventListener("click",function(){openFund(b.getAttribute("data-gofund"));});});
   area.querySelectorAll("[data-gomgr]").forEach(function(b){b.addEventListener("click",function(){openManager(b.getAttribute("data-gomgr"));});});
   area.querySelectorAll("[data-mgrrm]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-mgrrm");preserveScroll(function(){toggleMgrCompare(id);});});});
