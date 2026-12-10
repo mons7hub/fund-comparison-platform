@@ -2321,6 +2321,22 @@ function efMineGateRun(){
 <script>
 /* ==================== 对比栏 ==================== */
 var compareSet=[];
+/* 对比选择存本地：退出网站再回来，选好的基金/经理对比不丢 */
+var CMP_SAVE_KEY="jj-compare-v1";
+function loadSavedCompare(){
+  try{var raw=window.localStorage.getItem(CMP_SAVE_KEY);if(!raw)return{funds:[],mgrs:[]};
+    var d=JSON.parse(raw);
+    return{funds:Array.isArray(d.funds)?d.funds.filter(function(x){return typeof x==="string";}).slice(0,4):[],
+           mgrs:Array.isArray(d.mgrs)?d.mgrs.filter(function(x){return typeof x==="string";}).slice(0,4):[]};
+  }catch(e){return{funds:[],mgrs:[]};}
+}
+function saveCompareSets(){
+  try{window.localStorage.setItem(CMP_SAVE_KEY,JSON.stringify({
+    funds:compareSet,
+    mgrs:(typeof mgrCompareSet!=="undefined"?mgrCompareSet:loadSavedCompare().mgrs)
+  }));}catch(e){}
+}
+compareSet=loadSavedCompare().funds;
 function isInCompareView(){
   var c=document.getElementById("view-compare");
   var m=document.getElementById("view-mgrcompare");
@@ -2364,7 +2380,7 @@ function syncTrayText(){if(typeof syncTrayToggle==="function")syncTrayToggle();
   h.textContent=n<2?("已选 "+n+" 只 · 选择 2–4 只后可开始对比"):("已选 "+n+" 只 · 可以开始对比了");
   $("trayGo").disabled=n<2;
 }
-function syncCompareUI(){
+function syncCompareUI(){saveCompareSets();
   document.querySelectorAll("input[data-cmp]").forEach(function(inp){
     inp.checked=compareSet.indexOf(inp.getAttribute("data-cmp"))>=0;
   });
@@ -2420,7 +2436,7 @@ function toggleCompare(code){
    底部托盘第二行是经理对比栏；选人入口有三处——全局搜索的经理行、
    基金经理完整排名列表、经理主页。数据全部取自 managers.json 档案
    与已载入的基金详情，不估算填充，缺失标「暂无数据」。 */
-var mgrCompareSet=[];
+var mgrCompareSet=loadSavedCompare().mgrs;
 function mgrNameOfId(id){var m=MG_BY_ID[id];return m?m.name:id;}
 function flashMgrHint(msg){var h=$("mtrayHint");if(!h)return;h.textContent=msg;h.style.color="#f0c453";setTimeout(function(){h.style.color="";syncMgrTrayText();},2600);}
 function syncMgrTrayText(){
@@ -2428,7 +2444,7 @@ function syncMgrTrayText(){
   h.textContent=n<2?("已选 "+n+" 位 · 选择 2–4 位后可开始对比"):("已选 "+n+" 位 · 可以开始对比了");
   $("mtrayGo").disabled=n<2;
 }
-function syncMgrCompareUI(){
+function syncMgrCompareUI(){saveCompareSets();
   document.querySelectorAll("[data-mgradd]").forEach(function(b){
     var on=mgrCompareSet.indexOf(b.getAttribute("data-mgradd"))>=0;
     b.textContent=on?"✓ 已加入":"加入对比";
@@ -3357,6 +3373,7 @@ function loadManagersJson(){
       if($("view-mgrfull").classList.contains("active"))renderMgrFull();
       if($("view-fundfull").classList.contains("active"))renderFundFull();
       refreshSearchIfOpen();
+      syncCompareUI();syncMgrCompareUI();
     });
   }).catch(function(){managersJsonPromise=null;});
   return managersJsonPromise;
@@ -3373,6 +3390,7 @@ function loadFundsIndex(){
       rebuildFundIdx(fi);
     }
     refreshSearchIfOpen();
+    syncCompareUI();
   }).catch(function(){fundsIndexPromise=null;});
   return fundsIndexPromise;
 }
@@ -3390,6 +3408,7 @@ function boot(){
     renderFundRank();
     renderCat();
     syncCompareUI();
+    syncMgrCompareUI();
     /* 第二阶段：大文件转入后台载入，各自到手后只局部刷新用到的地方 */
     loadFundsIndex();
     loadManagersJson();
