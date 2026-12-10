@@ -2930,6 +2930,11 @@ function aiChatHtml(list){
     +'<div class="ai-inputrow"><input id="aiInput" type="text" placeholder="问 AI：比如「第二只和第一只差在哪」「我只能拿一年选哪只」" autocomplete="off"/>'
     +'<button class="btn" type="button" id="aiSend">发送</button></div>'
     +'<details class="ai-cfg"><summary>接入真正的 AI 大模型（可选，密钥只存你自己浏览器）</summary>'
+    +'<p style="margin:10px 0 0">推荐用 <b>DeepSeek</b>：中文讨论质量好、响应快、价格低，已实测可从本页直连。点下面任意一家自动填好地址和模型，再粘贴你在该厂商申请的密钥即可。</p>'
+    +'<div class="ai-chips" style="margin-top:8px">'
+    +'<button class="ai-chip" type="button" data-aipreset="deepseek">DeepSeek（推荐）</button>'
+    +'<button class="ai-chip" type="button" data-aipreset="qwen">通义千问</button>'
+    +'<button class="ai-chip" type="button" data-aipreset="kimi">Kimi</button></div>'
     +'<div class="cfg-grid">'
     +'<label>接口地址（OpenAI 兼容）<input id="aiBase" type="text" placeholder="https://api.deepseek.com/v1" value="'+esc(cfg&&cfg.base?cfg.base:"https://api.deepseek.com/v1")+'"/></label>'
     +'<label>模型名<input id="aiModel" type="text" placeholder="deepseek-chat" value="'+esc(cfg&&cfg.model?cfg.model:"deepseek-chat")+'"/></label>'
@@ -2962,7 +2967,27 @@ function aiFundLine(f,mgrIdOf,mgrNameOf){
     +"，稳定性 "+(id&&mgrStability(id)!==null?Math.round(mgrStability(id)):"暂无");
 }
 function aiContextText(list,mgrIdOf,mgrNameOf){
-  var lines=list.map(function(f){return "- "+aiFundLine(f,mgrIdOf,mgrNameOf);});
+  var lines=list.map(function(f){
+    var extra="";
+    if(f.holdings&&f.holdings.length){
+      extra+="；前五大重仓 "+f.holdings.slice(0,5).map(function(h){return h.name+" "+(h.ratio!==null&&h.ratio!==undefined?h.ratio+"%":"");}).join("、")
+        +(f.holdingsDate?"（"+f.holdingsDate+" 季报）":"");
+    }
+    var id=mgrIdOf(f),pw=id?findManagerPower(id,f.code):null;
+    if(pw&&pw.powerCats&&pw.powerCats.length){
+      extra+="；经理五维 "+pw.powerCats.map(function(c,i){return c+" "+Math.round(pw.powerData[i]||0);}).join("、");
+    }
+    if(pw&&pw.profitCats&&pw.profitCats.length){
+      extra+="；代表基金任期收益对比 "+pw.profitCats.map(function(c,i){return c+" "+fmtPct(pw.profitData[i]);}).join("、");
+    }
+    return "- "+aiFundLine(f,mgrIdOf,mgrNameOf)+extra;
+  });
+  function pickName(kind){
+    var best=null,bs=-1e18;
+    list.forEach(function(f){var sc=scoreFundReal(f,kind,mgrIdOf);if(sc>bs){bs=sc;best=f;}});
+    return best?best.name:"暂无";
+  }
+  lines.push("本站规则参考建议结论：求稳选「"+pickName("safe")+"」，攻守平衡选「"+pickName("steady")+"」，博弹性选「"+pickName("aggr")+"」（按收益/回撤/波动/经理稳定性加权）。");
   var pf=profile?("用户投资风格：风险承受 "+(RISK_LABELS[profile.risk]||profile.risk)
     +"，最大可接受回撤 "+profile.dd+"%，期限 "+(HOR_LABEL[profile.horizon]||"")
     +"，目标 "+(GOAL_LABEL[profile.goal]||"")+"，单只仓位上限 "+profile.cap+"%。"):"用户未设置投资风格画像。";
@@ -3062,27 +3087,63 @@ function aiLocalAnswer(q,list,mgrIdOf,mgrNameOf){
     +"\n（想自由追问任何问题，可在下方接入你自己的大模型 API。）";
 }
 /* ---- 真 AI：用户自带密钥，浏览器直连 ---- */
-function aiAskRemote(q,list,mgrIdOf,mgrNameOf){
+function aiAskRemote(q,list,mgrIdOf,mgrNameOf,onChunk){
   var cfg=aiCfg();
   var sys="你是一位基金分析助手，正在和用户讨论他选好的几只基金该选哪只、为啥选、为啥不选。"
-    +"只依据下面给出的真实指标讨论，缺失的数据明说暂无，不要编造净值、持仓或经理言论。"
-    +"先报数字再下判断，观点鲜明但说明不确定性；不承诺收益，不构成投资建议。回答用简体中文，控制在 300 字以内。\n"
+    +"铁律：只依据下面给出的真实指标讨论，引用数字必须与给定数据一致；数据里没有的（净值、持仓、经理言论、未来涨跌）明说暂无或无法预测，绝不编造。"
+    +"先报数字再下判断，观点鲜明但说明不确定性；不承诺收益，不构成投资建议。回答用简体中文，控制在 300 字以内，必要时用短列表。"
+    +"如果用户的问题超出这组基金范围，简短回答后把话题拉回这组基金。\n"
     +aiContextText(list,mgrIdOf,mgrNameOf);
   var msgs=[{role:"system",content:sys}];
   aiChat.msgs.slice(-10).forEach(function(m){msgs.push({role:m.role==="user"?"user":"assistant",content:m.text});});
   msgs.push({role:"user",content:q});
   var base=(cfg.base||"https://api.deepseek.com/v1").replace(/\/+$/,"");
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},60000):null;
   return fetch(base+"/chat/completions",{
     method:"POST",
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.key},
-    body:JSON.stringify({model:cfg.model||"deepseek-chat",messages:msgs,temperature:0.6})
+    body:JSON.stringify({model:cfg.model||"deepseek-chat",messages:msgs,temperature:0.3,max_tokens:800,stream:true}),
+    signal:ctrl?ctrl.signal:undefined
   }).then(function(r){
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    return r.json();
-  }).then(function(d){
-    var t=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
-    if(!t)throw new Error("empty");
-    return t;
+    if(timer)clearTimeout(timer);
+    if(!r.ok){
+      var hint=r.status===401?"密钥无效或填错了":r.status===402?"账户余额不足":r.status===429?"请求太频繁，稍等再问":r.status===404?"模型名或接口地址不对":"HTTP "+r.status;
+      throw new Error(hint);
+    }
+    if(!r.body||!r.body.getReader){
+      return r.json().then(function(d){
+        var t=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
+        if(!t)throw new Error("模型返回为空");
+        if(onChunk)onChunk(t);
+        return t;
+      });
+    }
+    var reader=r.body.getReader(),decoder=new TextDecoder(),buf="",full="";
+    function pump(){
+      return reader.read().then(function(res){
+        if(res.done)return full;
+        buf+=decoder.decode(res.value,{stream:true});
+        var parts=buf.split("\n");buf=parts.pop();
+        parts.forEach(function(line){
+          line=line.trim();
+          if(line.indexOf("data:")!==0)return;
+          var data=line.slice(5).trim();
+          if(data==="[DONE]")return;
+          try{
+            var d=JSON.parse(data);
+            var delta=d.choices&&d.choices[0]&&d.choices[0].delta&&d.choices[0].delta.content;
+            if(delta){full+=delta;if(onChunk)onChunk(full);}
+          }catch(e){}
+        });
+        return pump();
+      });
+    }
+    return pump().then(function(t){if(!t)throw new Error("模型返回为空");return t;});
+  }).catch(function(err){
+    if(timer)clearTimeout(timer);
+    if(err&&err.name==="AbortError")throw new Error("等了 60 秒没回应，网络或厂商繁忙");
+    throw err;
   });
 }
 function bindAiChat(list,mgrIdOf,mgrNameOf){
@@ -3101,12 +3162,14 @@ function bindAiChat(list,mgrIdOf,mgrNameOf){
     }
     if(cfg&&cfg.key){
       aiChat.msgs.push({role:"bot",text:"思考中…"});aiRenderMsgs();
-      aiAskRemote(q,list,mgrIdOf,mgrNameOf).then(function(t){
+      aiAskRemote(q,list,mgrIdOf,mgrNameOf,function(partial){
+        aiChat.msgs[aiChat.msgs.length-1].text=partial;aiRenderMsgs();
+      }).then(function(t){
         aiChat.msgs.pop();done(t,"大模型回答 · 指标来自本站对比数据");
       }).catch(function(err){
         aiChat.msgs.pop();
         done(aiLocalAnswer(q,list,mgrIdOf,mgrNameOf),
-          "大模型调用失败（"+err.message+"），已改用本地解读。检查密钥、模型名与接口地址是否支持浏览器直连。");
+          "大模型调用失败（"+err.message+"），已改用本地解读。");
       });
     }else{
       done(aiLocalAnswer(q,list,mgrIdOf,mgrNameOf),"本地解读 · 基于本次对比的真实指标");
@@ -3116,6 +3179,17 @@ function bindAiChat(list,mgrIdOf,mgrNameOf){
   input.addEventListener("keydown",function(e){if(e.key==="Enter"){var v=input.value;input.value="";ask(v);}});
   document.querySelectorAll("[data-aiq]").forEach(function(b){
     b.addEventListener("click",function(){ask(b.getAttribute("data-aiq"));});
+  });
+  var PRESETS={
+    deepseek:{base:"https://api.deepseek.com/v1",model:"deepseek-chat"},
+    qwen:{base:"https://dashscope.aliyuncs.com/compatible-mode/v1",model:"qwen-plus"},
+    kimi:{base:"https://api.moonshot.cn/v1",model:"moonshot-v1-8k"}
+  };
+  document.querySelectorAll("[data-aipreset]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var pr=PRESETS[b.getAttribute("data-aipreset")];if(!pr)return;
+      $("aiBase").value=pr.base;$("aiModel").value=pr.model;$("aiKey").focus();
+    });
   });
   var save=$("aiCfgSave"),clear=$("aiCfgClear");
   if(save)save.addEventListener("click",function(){
