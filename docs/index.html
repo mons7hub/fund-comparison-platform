@@ -111,7 +111,8 @@ th.num{text-align:right}
   td,th{padding:9px 8px}
   table{font-size:13px}
   .tab{padding:12px 9px;font-size:14px}
-  nav.tabs .wrap{flex-wrap:wrap;overflow-x:visible}
+  nav.tabs .wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tab{flex:none}
 }
 
 /* ---------- cards ---------- */
@@ -197,6 +198,9 @@ td.best{background:var(--gold-bg);font-weight:800}
 #trayGo:disabled{opacity:.4}
 #trayClear{background:none;border:1px solid #2c4f6b;color:#b9cbda;border-radius:9px;padding:8px 12px}
 #trayHint{font-size:12px;color:#8fa9bd;width:100%}
+#trayToggle{background:none;border:1px solid #2c4f6b;color:#b9cbda;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+#tray.collapsed .wrap{padding-top:7px;padding-bottom:7px}
+#tray.collapsed #trayChips,#tray.collapsed #trayClear,#tray.collapsed #trayGo,#tray.collapsed #trayHint,#tray.collapsed #mtrayRow{display:none!important}
 @media(min-width:681px){#trayHint{width:auto}}
 
 /* ---------- 经理对比栏（与基金对比栏同处底部托盘，第二行） ---------- */
@@ -681,6 +685,7 @@ footer.site p{margin:0 0 6px}
 <div id="tray" hidden>
   <div class="wrap">
     <span class="tray-title">对比栏</span>
+    <button id="trayToggle" type="button" aria-expanded="true">收起 ▾</button>
     <span id="trayChips"></span>
     <button id="trayClear" type="button">清空</button>
     <button id="trayGo" type="button">开始对比 →</button>
@@ -2354,7 +2359,7 @@ function bindCmpChecks(root){
   });
 }
 function flashHint(msg){var h=$("trayHint");if(!h)return;h.textContent=msg;h.style.color="#f0c453";setTimeout(function(){h.style.color="";syncTrayText();},2600);}
-function syncTrayText(){
+function syncTrayText(){if(typeof syncTrayToggle==="function")syncTrayToggle();
   var n=compareSet.length,h=$("trayHint");if(!h)return;
   h.textContent=n<2?("已选 "+n+" 只 · 选择 2–4 只后可开始对比"):("已选 "+n+" 只 · 可以开始对比了");
   $("trayGo").disabled=n<2;
@@ -2381,6 +2386,25 @@ function syncCompareUI(){
   if($("view-compare").classList.contains("active"))preserveScroll(renderCompare);
 }
 $("trayClear").addEventListener("click",function(){compareSet=[];syncCompareUI();});
+/* 对比栏可下拉收起：收起后只留一条细栏，状态记本地 */
+function syncTrayToggle(){
+  var tray=$("tray"),btn=$("trayToggle");if(!tray||!btn)return;
+  var collapsed=tray.classList.contains("collapsed");
+  var n=(typeof compareSet!=="undefined"?compareSet.length:0);
+  var m=(typeof mgrCompareSet!=="undefined"?mgrCompareSet.length:0);
+  btn.textContent=collapsed?("展开对比栏（基金 "+n+" 只"+(m?(" · 经理 "+m+" 位"):"")+"） ▴"):"收起 ▾";
+  btn.setAttribute("aria-expanded",collapsed?"false":"true");
+}
+(function(){
+  var tray=$("tray"),btn=$("trayToggle");if(!tray||!btn)return;
+  try{if(localStorage.getItem("jj-tray-collapsed")==="1")tray.classList.add("collapsed");}catch(e){}
+  btn.addEventListener("click",function(){
+    tray.classList.toggle("collapsed");
+    try{localStorage.setItem("jj-tray-collapsed",tray.classList.contains("collapsed")?"1":"0");}catch(e){}
+    syncTrayToggle();
+  });
+  syncTrayToggle();
+})();
 $("trayGo").addEventListener("click",function(){showView("compare");});
 function toggleCompare(code){
   if(compareSet.indexOf(code)>=0){compareSet=compareSet.filter(function(c){return c!==code;});}
