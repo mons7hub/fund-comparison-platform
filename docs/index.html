@@ -185,6 +185,22 @@ td.best{background:var(--gold-bg);font-weight:800}
 .ai-box h4{margin:16px 0 4px;font-size:15px}
 .ai-box p{margin:0 0 8px}
 .ai-box .verdict{background:var(--gold-bg);border-radius:10px;padding:12px 14px;margin-top:12px}
+/* ---------- AI 讨论窗口 ---------- */
+.ai-chat{margin-top:14px}
+.ai-msgs{max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
+.ai-msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.ai-msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.ai-msg.bot{align-self:flex-start;background:var(--surface2);color:var(--ink);border-bottom-left-radius:4px}
+.ai-msg .ai-src{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.ai-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.ai-chip{border:1px solid var(--line);background:var(--surface);color:var(--accent-ink);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.ai-inputrow{display:flex;gap:8px}
+.ai-inputrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:var(--surface);color:var(--ink)}
+.ai-cfg{margin-top:12px;font-size:13px;color:var(--muted)}
+.ai-cfg summary{cursor:pointer;font-weight:700;color:var(--accent-ink)}
+.ai-cfg .cfg-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.ai-cfg input{border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:13px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
+
 .splitbar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:8px 0 4px;font-size:12.5px;font-weight:700;color:#fff}
 .splitbar div{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap;padding:0 6px}
 
@@ -2843,10 +2859,12 @@ function renderCompare(){
     +profileBlock
     +(profile?'<p class="company" style="margin:0 0 4px">—— 以下为不区分个人画像的通用三档建议，可作对照参考 ——</p>':"")
     +ai
-    +'<p style="margin-top:14px;font-size:12.5px;color:var(--muted)">免责声明：本平台仅提供信息展示与分析工具，不构成投资建议；过往业绩不代表未来表现，投资有风险，决策需谨慎。</p></div>';
+    +'<p style="margin-top:14px;font-size:12.5px;color:var(--muted)">免责声明：本平台仅提供信息展示与分析工具，不构成投资建议；过往业绩不代表未来表现，投资有风险，决策需谨慎。</p></div>'
+    +aiChatHtml(list);
   area.querySelectorAll("[data-gofund]").forEach(function(b){b.addEventListener("click",function(){openFund(b.getAttribute("data-gofund"));});});
   area.querySelectorAll("[data-gomgr]").forEach(function(b){b.addEventListener("click",function(){openManager(b.getAttribute("data-gomgr"));});});
   var pob=$("pfOpenFromCmp");if(pob)pob.addEventListener("click",openProfile);
+  bindAiChat(list,mgrIdOf,mgrNameOf);
 }
 function scoreFundReal(f,kind,mgrIdOf){
   var dd=f.maxDrawdown!==null&&f.maxDrawdown!==undefined?f.maxDrawdown:30;
@@ -2883,6 +2901,236 @@ function buildAdvice(list,mgrIdOf,mgrNameOf){
       +'<p style="margin:6px 0 0">理由：以回撤与稳定性更优的「'+esc(anchor.name)+'」打底拿大头，压住组合整体回撤；再用弹性更强的「'+esc(partner.name)+'」做卫星仓位，保留向上进攻的空间。配比按两只的收益、波动与经理稳定性评分加权、取整到 10% 得出，实际下单前请结合你自己的期限与仓位纪律再决定。</p></div>';
   }
   return html;
+}
+
+
+/* ==================== AI 讨论窗口（对比页） ====================
+   两层回答：① 未接入大模型时，用本次对比的真实指标做本地解读
+   （为啥选 / 为啥不选 / 风险 / 配比都引用页面上的实算数字，不编造）；
+   ② 用户填入自己的大模型 API（OpenAI 兼容接口）后，自由问答走真 AI，
+   密钥只存在用户自己浏览器 localStorage，本站无服务器、不会上传。 */
+var AI_CFG_KEY="jj-ai-config-v1",AI_CHAT_KEY="jj-ai-chat-v1";
+var aiChat={sig:"",msgs:[]};
+try{var aiSaved=JSON.parse(window.localStorage.getItem(AI_CHAT_KEY)||"null");if(aiSaved&&aiSaved.sig&&Array.isArray(aiSaved.msgs))aiChat=aiSaved;}catch(e){}
+function aiCfg(){try{return JSON.parse(window.localStorage.getItem(AI_CFG_KEY)||"null");}catch(e){return null;}}
+function aiSaveChat(){try{window.localStorage.setItem(AI_CHAT_KEY,JSON.stringify(aiChat));}catch(e){}}
+function aiChatHtml(list){
+  var sig=list.map(function(f){return f.code;}).join(",");
+  if(aiChat.sig!==sig){aiChat={sig:sig,msgs:[]};aiSaveChat();}
+  var cfg=aiCfg();
+  var chips=['为啥推荐这几只里的第一选择？','哪只最适合长期拿？','这组最大的风险在哪？','帮我用一句话总结结论']
+    .concat(list.map(function(f){return '为啥不选「'+f.name+'」？';}));
+  return '<div class="panel ai-chat"><h3>（四）和 AI 讨论：为啥选、为啥不选</h3>'
+    +'<p class="company" style="margin:0 0 10px">'+(cfg&&cfg.key
+      ?'已接入大模型（'+esc(cfg.model||"")+'），回答会带上本次对比的全部指标一起讨论。'
+      :'当前是本地解读模式：回答基于本次对比的真实指标（收益 / 回撤 / 波动 / 经理评分）现场生成。想自由追问，可在下方接入你自己的大模型 API。')
+    +' AI 的话只作讨论参考，不构成投资建议。</p>'
+    +'<div class="ai-msgs" id="aiMsgs"></div>'
+    +'<div class="ai-chips">'+chips.map(function(c){return '<button class="ai-chip" type="button" data-aiq="'+esc(c)+'">'+esc(c)+'</button>';}).join("")+'</div>'
+    +'<div class="ai-inputrow"><input id="aiInput" type="text" placeholder="问 AI：比如「第二只和第一只差在哪」「我只能拿一年选哪只」" autocomplete="off"/>'
+    +'<button class="btn" type="button" id="aiSend">发送</button></div>'
+    +'<details class="ai-cfg"><summary>接入真正的 AI 大模型（可选，密钥只存你自己浏览器）</summary>'
+    +'<div class="cfg-grid">'
+    +'<label>接口地址（OpenAI 兼容）<input id="aiBase" type="text" placeholder="https://api.deepseek.com/v1" value="'+esc(cfg&&cfg.base?cfg.base:"https://api.deepseek.com/v1")+'"/></label>'
+    +'<label>模型名<input id="aiModel" type="text" placeholder="deepseek-chat" value="'+esc(cfg&&cfg.model?cfg.model:"deepseek-chat")+'"/></label>'
+    +'<label>API 密钥<input id="aiKey" type="password" placeholder="'+(cfg&&cfg.key?"已保存，留空表示不修改":"粘贴你的 API Key")+'" autocomplete="off"/></label>'
+    +'<div style="display:flex;gap:8px"><button class="btn small" type="button" id="aiCfgSave">保存并启用</button>'
+    +'<button class="btn small ghost" type="button" id="aiCfgClear">清除密钥</button></div>'
+    +'<p style="margin:0">本站是纯静态页面、没有服务器，密钥只保存在你这台设备的浏览器里，请求由你的浏览器直连模型厂商。没有密钥也能用上面的本地解读。费用按你与模型厂商的计费走，本站不经手。</p>'
+    +'</div></details></div>';
+}
+function aiRenderMsgs(){
+  var box=$("aiMsgs");if(!box)return;
+  if(!aiChat.msgs.length){
+    box.innerHTML='<div class="ai-msg bot">把这 '+aiChat.sig.split(",").length+' 只放在一起，你最想先弄清楚哪件事？点下面的问题，或者直接打字问我——比如为啥选它、为啥不选它、拿多久合适。</div>';
+    return;
+  }
+  box.innerHTML=aiChat.msgs.map(function(m){
+    return '<div class="ai-msg '+m.role+'">'+esc(m.text)+(m.src?'<span class="ai-src">'+esc(m.src)+'</span>':"")+'</div>';
+  }).join("");
+  box.scrollTop=box.scrollHeight;
+}
+function aiFundLine(f,mgrIdOf,mgrNameOf){
+  var id=mgrIdOf(f),pw=id?findManagerPower(id,f.code):null;
+  function n(v,suf){return (v===null||v===undefined||!isFinite(v))?"暂无数据":(Math.round(v*10)/10)+(suf||"");}
+  return f.name+"（"+f.code+"，"+(f.type||"类型暂无")+"）经理 "+mgrNameOf(f)
+    +"；近1年 "+n(f.syl1y,"%")+"，近3年 "+n(f._r3,"%")
+    +"，历史最大回撤 -"+n(f.maxDrawdown,"%")+"，年化波动 "+n(f.volatility,"%")
+    +"，规模 "+n(f.scaleYi,"亿元")+"，股票仓位 "+n(f.stockPosition,"%")
+    +"，申购费 "+n(f.rate,"%")
+    +"，经理综合评分 "+(pw&&pw.powerAvg!==null&&pw.powerAvg!==undefined?Math.round(pw.powerAvg*10)/10:"暂无")
+    +"，稳定性 "+(id&&mgrStability(id)!==null?Math.round(mgrStability(id)):"暂无");
+}
+function aiContextText(list,mgrIdOf,mgrNameOf){
+  var lines=list.map(function(f){return "- "+aiFundLine(f,mgrIdOf,mgrNameOf);});
+  var pf=profile?("用户投资风格：风险承受 "+(RISK_LABELS[profile.risk]||profile.risk)
+    +"，最大可接受回撤 "+profile.dd+"%，期限 "+(HOR_LABEL[profile.horizon]||"")
+    +"，目标 "+(GOAL_LABEL[profile.goal]||"")+"，单只仓位上限 "+profile.cap+"%。"):"用户未设置投资风格画像。";
+  return "正在对比的基金（数据为东方财富公开口径，回撤与波动为净值实算）：\n"+lines.join("\n")+"\n"+pf;
+}
+/* ---- 本地解读引擎：只引用页面已有指标 ---- */
+function aiLocalAnswer(q,list,mgrIdOf,mgrNameOf){
+  function pick(kind,exclude){
+    var best=null,bs=-1e18;
+    list.forEach(function(f){if(exclude&&exclude.indexOf(f.code)>=0)return;var s=scoreFundReal(f,kind,mgrIdOf);if(s>bs){bs=s;best=f;}});
+    return best;
+  }
+  function rankOf(f,fn,higher){
+    var vals=list.map(fn).filter(function(v){return v!==null&&v!==undefined&&isFinite(v);});
+    if(vals.length<2||fn(f)===null||fn(f)===undefined)return null;
+    var sorted=vals.slice().sort(function(a,b){return higher?b-a:a-b;});
+    return sorted.indexOf(fn(f))+1;
+  }
+  function prosCons(f){
+    var pros=[],cons=[];
+    var r1=rankOf(f,function(x){return x.syl1y;},true);
+    if(r1===1)pros.push("近1年收益 "+fmtPct(f.syl1y)+" 是这组第一");
+    else if(r1===list.length&&list.length>1)cons.push("近1年收益 "+fmtPct(f.syl1y)+" 在这组垫底");
+    var rd=rankOf(f,function(x){return x.maxDrawdown;},false);
+    if(rd===1)pros.push("历史最大回撤 -"+f.maxDrawdown.toFixed(1)+"% 最小，拿着最稳");
+    else if(rd===list.length&&list.length>1)cons.push("历史最大回撤 -"+f.maxDrawdown.toFixed(1)+"% 是这组最大的，跌起来最疼");
+    var rv=rankOf(f,function(x){return x.volatility;},false);
+    if(rv===1)pros.push("年化波动 "+f.volatility.toFixed(1)+"% 最低");
+    else if(rv===list.length&&list.length>1)cons.push("年化波动 "+f.volatility.toFixed(1)+"% 最高，净值上蹿下跳");
+    var id=mgrIdOf(f),stab=id?mgrStability(id):null;
+    var rs=rankOf(f,function(x){var i=mgrIdOf(x);return i?mgrStability(i):null;},true);
+    if(stab!==null&&rs===1)pros.push("经理"+mgrNameOf(f)+"稳定性评分 "+Math.round(stab)+" 分居首");
+    else if(stab!==null&&rs===list.length&&list.length>1)cons.push("经理"+mgrNameOf(f)+"稳定性评分只有 "+Math.round(stab)+" 分，这组最低");
+    if(f.scaleYi!==null&&f.scaleYi!==undefined){
+      if(f.scaleYi<2)cons.push("规模只有 "+f.scaleYi.toFixed(1)+" 亿元，偏小，要留意清盘与调仓冲击");
+      else if(f.scaleYi>150)cons.push("规模 "+f.scaleYi.toFixed(0)+" 亿元很大，调仓转身慢，弹性会被摊薄");
+      else pros.push("规模 "+f.scaleYi.toFixed(1)+" 亿元，大小适中");
+    }
+    if(f.rate!==null&&f.rate!==undefined&&rankOf(f,function(x){return x.rate;},false)===list.length&&list.length>1)
+      cons.push("申购费 "+f.rate.toFixed(2)+"% 是这组最贵的（平台通常打一折，实际以购买页为准）");
+    if(!pros.length)pros.push("在这组里长处不突出，这正是它没排到第一的原因");
+    if(!cons.length)cons.push("在这组里暂时挑不出硬伤，主要看它和你的期限、回撤承受力合不合");
+    return{pros:pros,cons:cons};
+  }
+  var target=null;
+  list.forEach(function(f){if(q.indexOf(f.name)>=0||q.indexOf(f.code)>=0)target=f;});
+  var steady=pick("steady"),safe=pick("safe"),aggr=pick("aggr");
+  if(/为啥不选|为什么不选|不选|缺点|毛病|问题在哪/.test(q)&&target){
+    var pc=prosCons(target);
+    var alt=steady.code!==target.code?steady:safe;
+    return "不选「"+target.name+"」的理由，主要是这几条：\n· "+pc.cons.join("\n· ")
+      +"\n\n不是它一无是处——它的长处是："+pc.pros.join("；")+"。"
+      +"\n但放在这组里横向比，「"+alt.name+"」在收益、回撤和经理稳定性上的综合分更高，所以参考建议没把它放第一选择。"
+      +"\n如果你看中它的某个长处（比如经理或赛道），告诉我你拿多久、能扛多大回撤，我再帮你掂量值不值得破例。";
+  }
+  if(/为啥选|为什么选|推荐|第一选择|选哪/.test(q)){
+    var t=target||steady,pc2=prosCons(t);
+    return "选「"+t.name+"」的理由：\n· "+pc2.pros.join("\n· ")
+      +"\n\n它的代价也要说清："+pc2.cons.join("；")+"。"
+      +"\n参考建议的排法是：求稳选「"+safe.name+"」，攻守平衡选「"+steady.name+"」，博弹性选「"+aggr.name+"」。你更像哪一种？告诉我期限和能扛的回撤，我帮你对号入座。";
+  }
+  if(/长期|拿多久|持有|一年|短期|短线/.test(q)){
+    return "按期限分：\n· 拿 1 年以内、随时可能用钱：优先「"+safe.name+"」，回撤和波动在这组相对小，短期被套的概率低一些。\n"
+      +"· 拿 3 年以上：优先「"+steady.name+"」，攻守平衡、经理稳定性靠前，时间能熨平波动。\n"
+      +"· 想博弹性且能扛大跌：「"+aggr.name+"」弹性最强，但中途回撤可能很深，拿不住就别碰。\n"
+      +"你这笔钱大概多久用不上？说个大概年限，我直接帮你定一只。";
+  }
+  if(/风险|回撤|跌|亏|安全/.test(q)){
+    var worst=pick("aggr");
+    return "这组最大的风险在回撤："+list.map(function(f){
+      return "「"+f.name+"」历史最大回撤 "+(f.maxDrawdown!==null&&f.maxDrawdown!==undefined?"-"+f.maxDrawdown.toFixed(1)+"%":"暂无数据")
+        +"、年化波动 "+(f.volatility!==null&&f.volatility!==undefined?f.volatility.toFixed(1)+"%":"暂无数据");
+    }).join("；")+"。\n历史回撤不是上限，未来完全可能跌得更深。先想清楚你账户浮亏多少还睡得着——超过这个数的那只，再好也别重仓。";
+  }
+  if(/经理|谁管|实力/.test(q)){
+    return "经理这块横向看：\n"+list.map(function(f){
+      var id=mgrIdOf(f),pw=id?findManagerPower(id,f.code):null,m=id?MG_BY_ID[id]:null;
+      return "· 「"+f.name+"」— "+mgrNameOf(f)+(m?"（"+m.company+"，任职 "+tenureYears(m.tenureDays)+"，在管 "+(m.scale||"—")+"）":"")
+        +"，综合评分 "+(pw&&pw.powerAvg!==null&&pw.powerAvg!==undefined?Number(pw.powerAvg).toFixed(1):"暂无")
+        +"，稳定性 "+(id&&mgrStability(id)!==null?Math.round(mgrStability(id)):"暂无")+" 分";
+    }).join("\n")+"\n评分是东方财富的公开口径，只能当参考；经理换人、规模暴涨都会让过去的评分打折。";
+  }
+  if(/配比|怎么配|比例|仓位/.test(q)){
+    return "配比思路（和上方参考建议同一口径）：以「"+steady.name+"」打底拿大头压回撤，用「"+aggr.name+"」做卫星仓位保留弹性；单只别超过你能承受的仓位上限。"
+      +"\n具体比例要看你的总金额、期限和回撤承受力——把这三个数告诉我，或者去「算出适合你的组合配比」用有效前沿算一版更严谨的。";
+  }
+  if(/总结|结论|一句话/.test(q)){
+    return "一句话：求稳选「"+safe.name+"」，长期核心仓选「"+steady.name+"」，博弹性选「"+aggr.name+"」——先定你能扛多大回撤，再定选哪只，顺序别反。";
+  }
+  if(target){
+    var pc3=prosCons(target);
+    return "「"+target.name+"」在这组里的位置：\n长处："+pc3.pros.join("；")+"\n短处："+pc3.cons.join("；")
+      +"\n想细聊哪一面？可以问我「为啥不选它」「它适合拿多久」或者「它的经理靠谱吗」。";
+  }
+  return "这个问题我先用这组数据接一下："+list.map(function(f){return "「"+f.name+"」近1年 "+fmtPct(f.syl1y);}).join("，")
+    +"。\n你可以换个问法点下面的快捷问题，或者告诉我你的期限和能扛的回撤，我按你的情况帮你筛。"
+    +"\n（想自由追问任何问题，可在下方接入你自己的大模型 API。）";
+}
+/* ---- 真 AI：用户自带密钥，浏览器直连 ---- */
+function aiAskRemote(q,list,mgrIdOf,mgrNameOf){
+  var cfg=aiCfg();
+  var sys="你是一位基金分析助手，正在和用户讨论他选好的几只基金该选哪只、为啥选、为啥不选。"
+    +"只依据下面给出的真实指标讨论，缺失的数据明说暂无，不要编造净值、持仓或经理言论。"
+    +"先报数字再下判断，观点鲜明但说明不确定性；不承诺收益，不构成投资建议。回答用简体中文，控制在 300 字以内。\n"
+    +aiContextText(list,mgrIdOf,mgrNameOf);
+  var msgs=[{role:"system",content:sys}];
+  aiChat.msgs.slice(-10).forEach(function(m){msgs.push({role:m.role==="user"?"user":"assistant",content:m.text});});
+  msgs.push({role:"user",content:q});
+  var base=(cfg.base||"https://api.deepseek.com/v1").replace(/\/+$/,"");
+  return fetch(base+"/chat/completions",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.key},
+    body:JSON.stringify({model:cfg.model||"deepseek-chat",messages:msgs,temperature:0.6})
+  }).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(d){
+    var t=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
+    if(!t)throw new Error("empty");
+    return t;
+  });
+}
+function bindAiChat(list,mgrIdOf,mgrNameOf){
+  var input=$("aiInput"),send=$("aiSend");
+  if(!input||!send)return;
+  aiRenderMsgs();
+  var busy=false;
+  function ask(q){
+    q=(q||"").trim();if(!q||busy)return;
+    busy=true;send.disabled=true;
+    aiChat.msgs.push({role:"user",text:q});aiSaveChat();aiRenderMsgs();
+    var cfg=aiCfg();
+    function done(text,src){
+      aiChat.msgs.push({role:"bot",text:text,src:src});aiSaveChat();aiRenderMsgs();
+      busy=false;send.disabled=false;
+    }
+    if(cfg&&cfg.key){
+      aiChat.msgs.push({role:"bot",text:"思考中…"});aiRenderMsgs();
+      aiAskRemote(q,list,mgrIdOf,mgrNameOf).then(function(t){
+        aiChat.msgs.pop();done(t,"大模型回答 · 指标来自本站对比数据");
+      }).catch(function(err){
+        aiChat.msgs.pop();
+        done(aiLocalAnswer(q,list,mgrIdOf,mgrNameOf),
+          "大模型调用失败（"+err.message+"），已改用本地解读。检查密钥、模型名与接口地址是否支持浏览器直连。");
+      });
+    }else{
+      done(aiLocalAnswer(q,list,mgrIdOf,mgrNameOf),"本地解读 · 基于本次对比的真实指标");
+    }
+  }
+  send.addEventListener("click",function(){var v=input.value;input.value="";ask(v);});
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"){var v=input.value;input.value="";ask(v);}});
+  document.querySelectorAll("[data-aiq]").forEach(function(b){
+    b.addEventListener("click",function(){ask(b.getAttribute("data-aiq"));});
+  });
+  var save=$("aiCfgSave"),clear=$("aiCfgClear");
+  if(save)save.addEventListener("click",function(){
+    var old=aiCfg()||{};
+    var key=$("aiKey").value.trim()||old.key||"";
+    var cfg={base:$("aiBase").value.trim(),model:$("aiModel").value.trim(),key:key};
+    try{window.localStorage.setItem(AI_CFG_KEY,JSON.stringify(cfg));}catch(e){}
+    aiChat.msgs.push({role:"bot",text:key?"已接入大模型，接下来自由问我就行，回答会带上这组基金的指标。":"还没填密钥，先继续用本地解读；填好密钥再保存即可启用真 AI。"});
+    aiSaveChat();preserveScroll(renderCompare);
+  });
+  if(clear)clear.addEventListener("click",function(){
+    try{window.localStorage.removeItem(AI_CFG_KEY);}catch(e){}
+    aiChat.msgs.push({role:"bot",text:"密钥已清除，回到本地解读模式。"});
+    aiSaveChat();preserveScroll(renderCompare);
+  });
 }
 
 /* ==================== 投资风格画像 ==================== */
