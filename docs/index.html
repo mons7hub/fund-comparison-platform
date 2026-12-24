@@ -840,7 +840,7 @@ function detailFromPingzhong(code){
     g.Data_ACWorthTrend.forEach(function(p){if(Array.isArray(p)&&typeof p[0]==="number"&&typeof p[1]==="number"&&p[1]>0)ac.push({x:p[0],y:p[1]});});
     ac.sort(function(a,b){return a.x-b.x;});
   }
-  var stats=navStats(trend);
+  var stats=navStats(ac.length>=2?ac:trend); /* 累计净值口径:单位净值在分红日假摔,会把回撤/波动算假大 */
   var pr=ac.length>=2?computePeriodReturns(ac):computePeriodReturns(trend);
   var lastPt=trend[trend.length-1];
   var stockPos=null;
@@ -1479,7 +1479,7 @@ function renderFundDetail(code,resetKline){
     +'<div><div class="k">申购费率</div><div class="v small">'+(d.rate!==null&&d.rate!==undefined?fmtNum(d.rate,2)+"%":"暂无数据")+(d.sourceRate&&d.sourceRate!==d.rate?'（原 '+fmtNum(d.sourceRate,2)+'%）':"")+'</div></div>'
     +'<div><div class="k">加入对比</div><div style="padding-top:4px">'+fundRowCmp(code)+'</div></div>'
     +'</div>'
-    +'<p class="legend">昨日 / 近 3 日 / 近 1 周 / 近 1 月由累计净值序列实算（复权口径，分红日不假摔）；阶段涨幅为东方财富官方口径；最大回撤与年化波动由单位净值历史实算。'+(isStub?' 详情数据正在直连拉取，稍候自动刷新本页。':"")+'</p>'
+    +'<p class="legend">昨日 / 近 3 日 / 近 1 周 / 近 1 月由累计净值序列实算（复权口径，分红日不假摔）；阶段涨幅为东方财富官方口径；最大回撤与年化波动由累计净值历史实算（复权口径）。'+(isStub?' 详情数据正在直连拉取，稍候自动刷新本页。':"")+'</p>'
     +'<div id="minePanel"></div>'
     +'<div id="klinePanel"></div>'
     +'<div id="holdPanel"></div>'

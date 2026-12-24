@@ -509,7 +509,6 @@ async function loadFundDetail(ctx: Ctx, code: string, force = false) {
         trend = [];
       }
     }
-    const stats = navStats(trend);
 
     // stage returns （昨日/近3日/近1周/近1月） from the accumulated-NAV
     // series in the same payload; unit-NAV series as fallback
@@ -535,6 +534,9 @@ async function loadFundDetail(ctx: Ctx, code: string, force = false) {
     }
     periodReturns =
       acPts.length >= 2 ? computePeriodReturns(acPts) : computePeriodReturns(trend);
+    // drawdown/volatility on accumulated NAV: unit NAV drops on dividend
+    // days and would fake a much larger drawdown for frequent payers
+    const stats = navStats(acPts.length >= 2 ? acPts : trend);
 
     const lastPoint = trend[trend.length - 1];
     // NAV timestamps are China-time midnights: render the CST date, the
