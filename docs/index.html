@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="data:,"/>
-<title>基金对比平台 · 看懂基金经理，再选基金</title>
+<title>基金对比平台</title>
 <style>
 :root{
   --bg:#ffffff; --surface:#ffffff; --surface2:#f2f5f9; --ink:#14202b; --muted:#5c6b7a; --line:#dde3e9;
   --navy:#0e2a3f; --navy2:#123650; --accent:#2563eb; --accent-ink:#1d4ed8; --gold:#b98a1e; --gold-bg:#fdf6e0;
   --red:#c0392b; --green:#178a4c; --chip:#e8effc; --warn-bg:#eef6ee; --warn-line:#bcd8bc; --warn-ink:#2c5a2c;
-  --shadow:0 1px 3px rgba(14,32,48,.07),0 6px 18px rgba(14,32,48,.05);
-  --radius:14px;
+  --shadow:none;
+  --radius:10px;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#0d141b; --surface:#15212c; --surface2:#1b2a38; --ink:#e8eef3; --muted:#9db0c0; --line:#2a3b4b;
     --navy:#0a1c2c; --navy2:#0e2a3f; --accent:#60a5fa; --accent-ink:#93c5fd; --gold:#e3b93e; --gold-bg:#2b2410;
     --red:#f08a7d; --green:#4ade80; --chip:#16283f; --warn-bg:#14240f; --warn-line:#37502a; --warn-ink:#a7d68a;
-    --shadow:0 1px 3px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+    --shadow:none;
   }
 }
 *{box-sizing:border-box}
@@ -31,13 +31,13 @@ button{font:inherit;cursor:pointer}
 
 /* ---------- top bar ---------- */
 header.site{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
-header.site .wrap{display:flex;align-items:center;gap:14px;padding-top:18px;padding-bottom:16px;flex-wrap:wrap}
-.brand{font-size:21px;font-weight:800;letter-spacing:.5px}
+header.site .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-size:18px;font-weight:800;letter-spacing:.5px}
 .brand span{color:var(--accent)}
 .tagline{color:var(--muted);font-size:13px}
 header.site .head-note{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
-.data-banner{background:var(--warn-bg);border-bottom:1px solid var(--warn-line);color:var(--warn-ink);font-size:13px}
-.data-banner .wrap{padding-top:8px;padding-bottom:8px}
+.data-banner{border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.data-banner .wrap{padding-top:6px;padding-bottom:6px}
 .data-banner b{white-space:nowrap}
 #liveStatus{font-weight:700}
 
@@ -74,10 +74,10 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
 .tab[aria-selected="true"]{color:var(--accent-ink);border-bottom-color:var(--accent)}
 .tab .badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;font-size:11px;padding:0 7px;margin-left:5px;vertical-align:2px}
 
-main{padding:22px 0 110px}
+main{padding:18px 0 110px}
 section.view{display:none}
 section.view.active{display:block}
-h2.sec{font-size:21px;margin:4px 0 4px;font-weight:800}
+h2.sec{font-size:19px;margin:4px 0 10px;font-weight:800}
 p.sec-sub{color:var(--muted);margin:0 0 16px;font-size:14px}
 
 /* ---------- pills / filters ---------- */
@@ -180,7 +180,7 @@ label.cmp input{width:17px;height:17px;accent-color:var(--accent)}
 td.best{background:var(--gold-bg);font-weight:800}
 .legend{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
 .mgr-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.ai-box{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:14px}
+.ai-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px}
 .ai-box h3{margin:0 0 6px;font-size:17px}
 .ai-box h4{margin:16px 0 4px;font-size:15px}
 .ai-box p{margin:0 0 8px}
@@ -206,7 +206,7 @@ td.best{background:var(--gold-bg);font-weight:800}
 
 /* ---------- compare tray ---------- */
 #tray{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--navy);color:#eaf2f8;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
-#tray .wrap{display:flex;align-items:center;gap:10px;padding-top:11px;padding-bottom:11px;flex-wrap:wrap}
+#tray .wrap{display:flex;align-items:center;gap:10px;padding-top:11px;padding-bottom:max(11px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));flex-wrap:wrap}
 #tray .tray-title{font-weight:700;font-size:14px;white-space:nowrap}
 .tray-chip{background:var(--navy2);border:1px solid #2c4f6b;border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;display:inline-flex;align-items:center;gap:7px}
 .tray-chip button{background:none;border:none;color:#fff;font-size:15px;line-height:1;padding:2px 6px}
@@ -249,7 +249,7 @@ header.site .head-note{margin-left:0}
 .match-badge.mid{background:var(--gold-bg);color:var(--gold)}
 .match-badge.lo{background:#fdeceb;color:#b3372a}
 @media(prefers-color-scheme:dark){.match-badge.lo{background:#3a1a16;color:#f08a7d}}
-.pf-hint{background:var(--gold-bg);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.pf-hint{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px}
 .linklike{background:none;border:none;color:var(--accent-ink);font-weight:700;text-decoration:underline;padding:0;font-size:14px}
 #profileModal{position:fixed;inset:0;z-index:80;background:rgba(8,20,32,.55);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 10px}
 #profileModal[hidden]{display:none}
@@ -273,11 +273,11 @@ header.site .head-note{margin-left:0}
 .metric-hot{font-weight:800}
 
 /* ---------- 我的效用曲线（第 3 步） ---------- */
-.uc-entry{background:var(--surface);border:1.5px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.uc-entry{display:none}
 .uc-entry .uc-entry-main{flex:1;min-width:240px}
 .uc-entry h3{margin:0 0 4px;font-size:17px}
 .uc-entry p{margin:0;color:var(--muted);font-size:13.5px}
-.uc-context{background:var(--gold-bg);border:1px solid var(--warn-line);border-radius:12px;padding:11px 14px;font-size:14px;margin:0 0 16px;display:flex;gap:8px 18px;flex-wrap:wrap}
+.uc-context{color:var(--muted);font-size:13px;margin:0 0 14px;display:flex;gap:8px 16px;flex-wrap:wrap}
 .uc-context b{white-space:nowrap}
 .uc-progress{display:flex;gap:5px;margin:0 0 14px;flex-wrap:wrap}
 .uc-dot{width:30px;height:6px;border-radius:99px;background:var(--surface2);border:1px solid var(--line)}
@@ -296,10 +296,10 @@ header.site .head-note{margin-left:0}
 .uc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .uc-stats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .uc-stats .k{font-size:12px;color:var(--muted)}
-.uc-stats .v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.uc-stats .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .uc-stats .v.small{font-size:15px;padding-top:3px}
 .uc-note-small{font-size:12px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
-.uc-warn{background:var(--gold-bg);border:1px solid var(--warn-line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.uc-warn{border:1px solid var(--warn-line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
 
 /* ---------- 排雷层（第 7 步） ---------- */
 .mine-item{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
@@ -322,8 +322,6 @@ header.site .head-note{margin-left:0}
 .mine-pair:first-of-type{border-top:none;padding-top:2px}
 #efMineModal{position:fixed;inset:0;z-index:90;background:rgba(8,20,32,.55);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 10px}
 #efMineModal[hidden]{display:none}
-#welcomeModal{position:fixed;inset:0;z-index:100;background:rgba(8,20,32,.55);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 10px}
-#welcomeModal[hidden]{display:none}
 .welcome-card{max-width:560px}
 .welcome-card p{line-height:1.65;margin:0 0 10px}
 .welcome-card ul{margin:0 0 12px;padding-left:20px}
@@ -348,7 +346,7 @@ header.site .head-note{margin-left:0}
 .ef-rf-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
 .ef-rf-row input{width:110px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-family:inherit;outline:none;font-variant-numeric:tabular-nums}
 .ef-rf-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--chip)}
-.ef-excl{background:var(--gold-bg);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+.ef-excl{border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px}
 .ef-excl p{margin:0 0 4px}
 .ef-note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin-top:14px;font-size:14.5px}
 .ef-note h3{margin:0 0 8px;font-size:16.5px}
@@ -371,26 +369,43 @@ footer.site{border-top:1px solid var(--line);background:var(--surface);color:var
 footer.site .wrap{padding-top:16px;padding-bottom:26px}
 footer.site p{margin:0 0 6px}
 .loading-note{color:var(--muted);font-size:14px;padding:18px 4px}
+/* ---------- 极简：首页状态行 / 结果优先 / 折叠说明 ---------- */
+.status-list{border-top:1px solid var(--line);margin:0 0 26px}
+.status-row{display:flex;align-items:center;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.status-main{flex:1;min-width:220px}
+.status-title{font-size:13px;color:var(--muted);font-weight:700;margin:0 0 2px}
+.status-result{font-size:15px;line-height:1.5}
+.status-result b{font-size:17px;font-variant-numeric:tabular-nums}
+.status-act{display:flex;gap:14px;align-items:center;margin-left:auto}
+.mini-link{background:none;border:none;padding:4px 0;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.mini-link:hover{color:var(--accent-ink)}
+.result-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.result-head b{font-size:26px;font-variant-numeric:tabular-nums}
+.result-head span{color:var(--muted);font-size:14px}
+details.more{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
+details.more>summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:" ＋"}
+details.more[open]>summary::after{content:" －"}
+details.more .more-body{margin-top:8px;font-size:13.5px;color:var(--muted)}
+details.more .more-body p{margin:0 0 6px}
+.op-weights{margin:4px 0 14px}
+@media(max-width:640px){.status-act{margin-left:0}.result-head b{font-size:23px}}
 </style>
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <div>
-      <div class="brand">基镜 <span>·</span> 基金对比平台</div>
-      <div class="tagline">先看懂基金经理，再选择基金 —— 经理档案、基金排行与多基金深度对比</div>
-    </div>
+    <div class="brand">基镜 <span>·</span> 基金对比平台</div>
     <div class="theme-pick" role="group" aria-label="主题色选择">
-      <span class="tp-label">主题色</span>
       <button class="tp-dot" type="button" data-theme="blue" style="background:#2563eb" aria-label="蓝色主题" aria-pressed="true"></button>
       <button class="tp-dot" type="button" data-theme="teal" style="background:#0f766e" aria-label="青绿主题" aria-pressed="false"></button>
       <button class="tp-dot" type="button" data-theme="violet" style="background:#7c3aed" aria-label="紫色主题" aria-pressed="false"></button>
       <button class="tp-dot" type="button" data-theme="orange" style="background:#ea580c" aria-label="橙色主题" aria-pressed="false"></button>
       <button class="tp-dot" type="button" data-theme="red" style="background:#dc2626" aria-label="红色主题" aria-pressed="false"></button>
     </div>
-    <button id="profileEntry" type="button">我的投资风格 · 未设置，点此定制推荐</button>
-    <div class="head-note">公开版 · 真实数据</div>
+    <button id="profileEntry" type="button">投资风格 · 未设置</button>
   </div>
   <div class="wrap search-wrap">
     <div class="searchbox" id="searchBox">
@@ -399,24 +414,23 @@ footer.site p{margin:0 0 6px}
       <button id="searchClear" type="button" hidden aria-label="清除搜索">×</button>
       <div id="searchResults" hidden role="listbox" aria-label="搜索结果"></div>
     </div>
-    <p class="search-hint">全市场搜索：可搜基金名称 / 代码 / 拼音，或基金经理姓名（如「李耀柱」）。点基金进详情页（净值 K 线、持仓、指数对比），点按钮加入对比；点经理进经理主页，经理行上的按钮可把该经理加入经理对比栏。</p>
   </div>
 </header>
 
 <div class="data-banner" role="note">
-  <div class="wrap"><b>真实数据</b> <span id="dataBannerText">数据来源：东方财富 / 天天基金公开接口，与完整版同源。正在载入数据快照…</span> <span id="liveStatus"></span></div>
+  <div class="wrap"><span id="dataBannerText">东方财富 / 天天基金 · 载入中…</span> <span id="liveStatus"></span></div>
 </div>
 
 <nav class="tabs" aria-label="主导航">
   <div class="wrap" role="tablist">
-    <button class="tab" role="tab" data-view="managers" aria-selected="true">基金经理排行榜</button>
+    <button class="tab" role="tab" data-view="managers" aria-selected="true">经理榜</button>
     <button class="tab" role="tab" data-view="fundrank" aria-selected="false">基金排行</button>
-    <button class="tab" role="tab" data-view="category" aria-selected="false">基金分类</button>
+    <button class="tab" role="tab" data-view="category" aria-selected="false">分类</button>
     <button class="tab" role="tab" data-view="compare" aria-selected="false">基金对比<span class="badge" id="cmpBadge" hidden>0</span></button>
-    <button class="tab" role="tab" data-view="mgrcompare" aria-selected="false">基金经理对比<span class="badge" id="mcmpBadge" hidden>0</span></button>
-    <button class="tab" role="tab" data-view="utility" aria-selected="false">测测你能承受多大风险</button>
-    <button class="tab" role="tab" data-view="frontier" aria-selected="false">看看组合的风险收益边界</button>
-    <button class="tab" role="tab" data-view="optimal" aria-selected="false">算出适合你的组合配比</button>
+    <button class="tab" role="tab" data-view="mgrcompare" aria-selected="false">经理对比<span class="badge" id="mcmpBadge" hidden>0</span></button>
+    <button class="tab" role="tab" data-view="utility" aria-selected="false">风险测评</button>
+    <button class="tab" role="tab" data-view="frontier" aria-selected="false">组合边界</button>
+    <button class="tab" role="tab" data-view="optimal" aria-selected="false">最佳组合</button>
   </div>
 </nav>
 
@@ -425,26 +439,10 @@ footer.site p{margin:0 0 6px}
   <!-- ============ 经理排行榜 ============ -->
   <section class="view active" id="view-managers">
     <div id="mgrListWrap">
-      <div class="uc-entry">
-        <div class="uc-entry-main">
-          <h3>测测你能承受多大风险</h3>
-          <p>做 10 道二选一（约 2–3 分钟），用两个不同波动的赌局互相交叉验证，测出你的确定性等价与风险厌恶系数 A，画出专属于你的无差异曲线。结果会保存下来，供后面算最优组合时调用。</p>
-        </div>
-        <button class="btn" type="button" id="ucEntryBtn">开始测评 →</button>
-      </div>
-      <div class="uc-entry">
-        <div class="uc-entry-main">
-          <h3>看看组合的风险收益边界</h3>
-          <p>自己选 2–10 只基金：波动率与协方差矩阵用近 1 年周净值实算，期望收益改用近 1 / 2 / 3 年多窗口收缩估计（避免把单年涨幅当长期期望），在只做多、权重和为 1 的约束下逐点求最小方差，画出这组基金的有效前沿与最小方差组合。结果会保存下来，供后面算最优组合时调用。</p>
-        </div>
-        <button class="btn" type="button" id="efEntryBtn">去选基金 →</button>
-      </div>
-      <div class="uc-entry">
-        <div class="uc-entry-main">
-          <h3>算出适合你的组合配比</h3>
-          <p>把测评得到的 A 和已保存的有效前沿放在同一张图上，用保存的 μ 与协方差以 240 步加密重解前沿，在加密点中找效用 U = E(r) − ½Aσ² 最大的组合权重；A 还可以在结果页手动校准试算。需要先完成风险承受力测评、并算过一次有效前沿。</p>
-        </div>
-        <button class="btn" type="button" id="opEntryBtn">求最优组合 →</button>
+      <div class="status-list" id="homeStatus">
+        <div class="status-row" id="homeUc"><div class="status-main"><div class="status-title">风险测评</div><div class="status-result">—</div></div></div>
+        <div class="status-row" id="homeEf"><div class="status-main"><div class="status-title">组合边界</div><div class="status-result">—</div></div></div>
+        <div class="status-row" id="homeOp"><div class="status-main"><div class="status-title">最佳组合</div><div class="status-result">—</div></div></div>
       </div>
       <h2 class="sec">基金经理排行榜</h2>
       <p class="sec-sub" id="mgrMethod">正在载入…</p>
@@ -454,12 +452,10 @@ footer.site p{margin:0 0 6px}
         <button class="pill" type="button" data-period="tenure" aria-pressed="false">任期最佳</button>
       </div>
       <div class="pills" style="margin-top:-4px">
-        <button class="btn ghost" type="button" id="mgrFullBtn">查看完整排名（全部基金经理）→</button>
-        <span class="company">上方为精选榜（前 30）；完整排名收录全部在册经理，可按任期最佳回报 / 从业年限 / 在管规模 / 在管基金数排序，并可搜姓名或公司</span>
+        <button class="btn ghost" type="button" id="mgrFullBtn">完整排名 →</button>
       </div>
       <div class="pills" style="margin-top:-4px">
-        <button class="btn ghost" type="button" id="mgrCmpEntryBtn">基金经理对比 →</button>
-        <span class="company">把 2–4 位经理并排对比从业年限、任期最佳回报、在管规模、风格标签与在管基金收益；在完整排名、经理主页或顶部搜索里点「加入对比」即可选人</span>
+        <button class="btn ghost" type="button" id="mgrCmpEntryBtn">经理对比 →</button>
       </div>
       <div class="tablebox"><div class="table-scroll">
         <table>
@@ -478,18 +474,18 @@ footer.site p{margin:0 0 6px}
   <!-- ============ 基金排行 ============ -->
   <section class="view" id="view-fundrank">
     <h2 class="sec">基金排行</h2>
-    <p class="sec-sub">全市场基金按所选区间收益排序（每类前 50 名）。点基金名进详情页，点经理名进经理主页；勾选「对比」加入底部对比栏（2–4 只）。想看前 50 名之外的全部名次，点下方「查看完整排名」，可按当前分类与区间逐页加载完整榜单。</p>
+    <p class="sec-sub">每类前 50 名</p>
     <div class="pills" id="rankCatPills" role="group" aria-label="按分类筛选"></div>
     <div class="pills" id="rankScPills" role="group" aria-label="按区间排序">
       <span class="pills-label">区间</span>
     </div>
     <div class="pills" style="margin-top:-4px">
       <button class="btn ghost" type="button" id="fundFullBtn">查看完整排名 →</button>
-      <span class="company" id="fundFullHint">按当前所选分类与区间打开完整榜单，可逐页加载全部名次</span>
+      <span class="company" id="fundFullHint"></span>
     </div>
     <div id="matchSortBar" hidden style="margin:0 0 12px">
       <button class="pill" id="matchSortBtn" type="button" aria-pressed="false">按与我匹配度排序</button>
-      <span class="company" style="margin-left:6px">匹配度按已载入详情的基金实算（回撤 / 波动 / 经理稳定性），未载入详情的基金不显示徽章</span>
+      
     </div>
     <div class="tablebox"><div class="table-scroll">
       <table>
@@ -501,12 +497,12 @@ footer.site p{margin:0 0 6px}
         <tbody id="fundRankBody"><tr><td colspan="8" class="loading-note">正在载入真实排行数据…</td></tr></tbody>
       </table>
     </div></div>
-    <p class="legend" id="rankNote">收益为正显示红色、为负显示绿色（A 股市场习惯：红涨绿跌）。过往收益不代表未来表现。</p>
+    <p class="legend" id="rankNote">红涨绿跌 · 过往收益不代表未来</p>
   </section>
 
   <!-- ============ 基金分类 ============ -->
   <section class="view" id="view-category">
-    <h2 class="sec">基金分类浏览</h2>
+    <h2 class="sec">基金分类</h2>
     <p class="sec-sub" id="catSummary">正在载入全市场分类数据…</p>
     <div class="pills" id="catPills" role="group" aria-label="基金分类"></div>
     <p class="sec-sub" id="catDesc" style="margin-bottom:14px"></p>
@@ -575,69 +571,61 @@ footer.site p{margin:0 0 6px}
   <!-- ============ 基金对比 ============ -->
   <section class="view" id="view-compare">
     <h2 class="sec">基金对比</h2>
-    <p class="sec-sub">从基金排行、分类、搜索或详情页勾选 2–4 只基金加入对比。这里不只比收益——更重点对比背后的基金经理：东方财富能力评分与稳定性，最后给出按风险偏好区分的规则参考建议。</p>
     <div id="compareArea"></div>
   </section>
 
   <!-- ============ 基金经理对比 ============ -->
   <section class="view" id="view-mgrcompare">
-    <h2 class="sec">基金经理对比</h2>
-    <p class="sec-sub">把 2–4 位基金经理并排成列对比：所属公司、从业年限、任期最佳回报、在管规模、风格标签，以及各自在管基金的近 1 年 / 近 3 年收益。数据全部取自平台现有经理档案与基金详情，缺失的如实标注「暂无数据」。选人方式：在完整排名、经理主页或顶部搜索里点「加入对比」，经理会进入底部经理对比栏。</p>
+    <h2 class="sec">经理对比</h2>
     <div id="mgrCompareArea"></div>
   </section>
 
   <!-- ============ 我的效用曲线（第 3 步） ============ -->
   <section class="view" id="view-utility">
-    <h2 class="sec">测测你能承受多大风险</h2>
-    <p class="sec-sub">均值-方差效用 U = E(r) − ½Aσ²。先测出你对两个赌局的确定性等价（CE），反推风险厌恶系数 A，再画出你的无差异曲线族。</p>
+    <h2 class="sec">风险测评</h2>
     <div class="uc-context" role="note">
-      <span>固定情境：<b>本金 ¥20,000</b></span><span><b>持有 1 年</b></span><span>只看 <b>1 年后到手金额</b></span><span><b>不计手续费与税</b></span>
+      <span>本金 ¥20,000 · 持有 1 年 · 不计费税</span>
     </div>
     <div id="ucArea"></div>
   </section>
 
   <!-- ============ 构建有效前沿（第 4 步） ============ -->
   <section class="view" id="view-frontier">
-    <h2 class="sec">看看组合的风险收益边界</h2>
-    <p class="sec-sub">选一组基金：年化波动 σ 与两两协方差用近 1 年真实周净值（共同周对齐）算出；年化期望收益 E(r) 用多窗口收缩估计——每只基金分别用近 1 年、近 2 年、近 3 年窗口算周收益均值年化，再对可得窗口取平均，单年涨幅会被更长窗口拉回，不再直接当长期期望（原始近 1 年 μ 在结果表中并列保留供对照）。再在「只做多（权重 ≥ 0）、权重和 = 1」的约束下，对每个目标收益逐点求最小方差，得到这组基金的有效前沿。这里只算前沿并保存结果；与效用曲线相切定最优组合在「算出适合你的组合配比」里做，本页不做。</p>
+    <h2 class="sec">组合边界</h2>
+    <p class="sec-sub">选 2–10 只基金，算有效前沿与最小方差组合。</p>
+    <div id="efResult"></div>
 
-    <div class="panel" style="margin-top:0">
-      <h3>1 · 选择基金（2–10 只）</h3>
-      <p class="company" style="margin:0 0 8px">从下方搜索添加你持有的基金（至少 2 只），可逐只移除。上限 10 只，是为了保证协方差估计与前沿计算的质量——基金再多，周收益样本（约 51 个）撑不起更大的协方差矩阵，算出来的前沿会失真。</p>
+    <div class="panel" id="efPickPanel">
+      <h3>选基金（2–10 只）</h3>
       <div id="efSelectedList"></div>
       <p style="margin:10px 0 0"><span id="efCount" style="font-weight:700"></span></p>
       <div style="margin-top:14px">
         <label for="efSearchInput" style="font-weight:700;font-size:14px">搜索添加基金</label>
-        <input class="full-search" id="efSearchInput" type="search" placeholder="搜基金名称 / 代码 / 拼音（与顶部全局搜索同一全市场索引）…" aria-label="搜索要添加的基金" style="margin:6px 0 0"/>
+        <input class="full-search" id="efSearchInput" type="search" placeholder="搜基金名称 / 代码 / 拼音…" aria-label="搜索要添加的基金" style="margin:6px 0 0"/>
         <div id="efSearchResults" hidden></div>
-        <p class="company" style="margin:6px 0 0">也可以先在顶部全局搜索、基金排行或分类页里看基金详情，再回到这里按代码添加。</p>
       </div>
     </div>
 
     <div class="panel">
-      <h3>2 · 无风险利率</h3>
-      <p style="margin:0">口径：1 年期国债收益率。来源：中债国债收益率曲线（中央国债登记结算有限责任公司发布），2026-11-13 收于 <b>1.1742%</b>（工商银行《人民币利率市场每日概览》转引，<a href="https://www.sohu.com/a/1102245000_122014422" target="_blank" rel="noopener">原文</a>），2026-11-16 约 1.17%。</p>
+      <h3>无风险利率</h3>
       <div class="ef-rf-row">
         <label for="efRf" style="font-weight:700">无风险利率 rf</label>
         <input id="efRf" type="number" step="0.01" min="-1" max="10" value="1.17" aria-label="无风险利率（百分数）"/>
         <span style="font-weight:700">%</span>
-        <span class="company">默认 1.17% 是 2026-11-17 建页时的参考值，<b>不是实时行情</b>；如已变化，改成最新公布值再计算。rf 本身不改变前沿形状，会随结果一并保存，供算最优组合相切时使用。</span>
+        <span class="company">1 年期国债收益率参考值（2026-11-17），非实时；可改。</span>
       </div>
     </div>
 
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 6px">
-      <button class="btn" type="button" id="efCalc">计算有效前沿</button>
+      <button class="btn" type="button" id="efCalc">计算</button>
       <span id="efStatus" class="company" role="status"></span>
     </div>
-    <p class="company" style="margin:0 0 12px">点「计算有效前沿」前，会先跑一遍<b>排雷检查</b>：逐只查规模、经理稳定性、净值分位，再查整组的持仓 / 赛道重叠，清单列在下方；若检出赛道或类型高度重叠，会先弹出警告说明哪几只重叠，你确认后才继续计算。</p>
     <div id="efMineGate"></div>
-    <div id="efResult"></div>
   </section>
 
   <!-- ============ 最优组合（第 5 步） ============ -->
   <section class="view" id="view-optimal">
-    <h2 class="sec">算出适合你的组合配比</h2>
-    <p class="sec-sub">读取效用曲线测评保存的风险厌恶系数 A 与已保存的有效前沿，在同一张（σ, E(r)）图上叠画前沿与你的无差异曲线族 U = E(r) − ½Aσ²；最优点不用保存的 26 个离散点凑，而是用保存的协方差矩阵与各基金 μ、σ 在本页内以 240 步目标收益加密重跑同一个约束最小方差求解，在加密点中取效用最大者。A 可在结果区手动校准试算，手动值只影响本次计算，不覆盖测评保存的测得 A。</p>
+    <h2 class="sec">最佳组合</h2>
     <div id="opArea"></div>
   </section>
 
@@ -647,7 +635,7 @@ footer.site p{margin:0 0 6px}
 <div id="profileModal" hidden role="dialog" aria-modal="true" aria-labelledby="pfTitle">
   <div class="pf-card">
     <h3 id="pfTitle" style="margin:0 0 4px;font-size:19px">我的投资风格</h3>
-    <p class="company" style="margin:0 0 16px">按你的真实感受选就行，没有对错。设置后，已载入详情的基金会带上「与你匹配度」，对比页的建议和组合配比也会按你的画像来算。不设置完全不影响使用，随时可以修改或一键清除。设置只保存在这台设备的浏览器本地，不上传、不收集任何身份或资产信息。</p>
+    <p class="company" style="margin:0 0 16px">选完后基金会显示与你的匹配度。只存本机。</p>
     <div id="profileForm"></div>
     <p id="pfErr" hidden style="color:var(--red);font-size:13.5px;margin:0 0 10px"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -661,41 +649,14 @@ footer.site p{margin:0 0 6px}
 <!-- 第 7 步排雷：重叠警告弹窗（第 4 步计算前确认） -->
 <div id="efMineModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="efMineModalTitle">
   <div class="pf-card">
-    <h3 id="efMineModalTitle" style="margin:0 0 4px;font-size:19px;color:var(--red)">先停一下：这组基金重叠太高</h3>
+    <h3 id="efMineModalTitle" style="margin:0 0 4px;font-size:19px;color:var(--red)">这组基金重叠太高</h3>
     <div id="efMineModalBody"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
       <button class="btn" type="button" id="efMineBack">返回调整选基</button>
-      <button class="btn ghost" type="button" id="efMineGo">我了解风险，继续计算</button>
+      <button class="btn ghost" type="button" id="efMineGo">仍要计算</button>
     </div>
   </div>
 </div>
-
-<!-- 欢迎弹窗：每次进入页面都弹出，点「我知道了」只关闭本次 -->
-<div id="welcomeModal" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
-  <div class="pf-card welcome-card">
-    <h3 id="welcomeTitle" style="margin:0 0 10px;font-size:20px">欢迎来到基金对比平台</h3>
-    <p>这里可以查全市场 <b>2.8 万多只基金、4,400 多位基金经理</b>的真实数据（来自天天基金公开接口，每晚更新）。第一次来，可以这样用：</p>
-    <p><b>和别处不一样的是，这里不只看基金涨了多少，更看管钱的人行不行。</b>每位基金经理的任职经历、历史业绩、管理规模、在管产品、公开观点和定期报告里的展望都集中在一页，还能把几位经理拉到一起横向对比——帮你判断一位经理到底好不好，而不只是看一只基金最近热不热。</p>
-    <ul>
-      <li><b>不知道买什么：</b>先看「基金排行」和「基金经理排行榜」，按收益、回撤和经理履历挑出候选；</li>
-      <li><b>横向比较：</b>把看中的基金放进底部对比栏，并排比收益、回撤和基金经理；</li>
-      <li><b>买之前先排雷：</b>在基金详情页检查它的规模、经理稳不稳定、净值在什么位置、持仓有没有重叠；</li>
-      <li><b>搭组合：</b>用「看看组合的风险收益边界」和「算出适合你的组合配比」，看几只基金配在一起的风险和建议配比。</li>
-    </ul>
-    <p class="company" style="margin:0 0 6px">本站只提供数据和分析工具，不构成投资建议，买不买请自己判断。</p>
-    <button class="btn" type="button" id="welcomeOk">我知道了</button>
-  </div>
-</div>
-<script>
-(function(){
-  var modal=document.getElementById("welcomeModal");
-  if(!modal)return;
-  modal.hidden=false;
-  document.getElementById("welcomeOk").addEventListener("click",function(){
-    modal.hidden=true;
-  });
-})();
-</script>
 
 <!-- 对比栏 -->
 <div id="tray" hidden>
@@ -718,9 +679,8 @@ footer.site p{margin:0 0 6px}
 
 <footer class="site">
   <div class="wrap">
-    <p><b>免责声明：</b>本平台仅提供信息展示与分析工具，不构成投资建议；过往业绩不代表未来表现，投资有风险，决策需谨慎。页面中的「参考建议」由前端规则基于真实公开指标自动生成，不构成任何买卖建议或收益承诺。</p>
-    <p id="footDataNote">数据说明：基金与经理数据来自东方财富 / 天天基金公开接口；最大回撤与年化波动由净值历史实算；经理能力评分为东方财富公开评分；持仓来自基金定期报告披露（F10 持仓明细）。</p>
-    <p>指数对比口径：指数为价格指数点位涨跌（不含成份股分红，美元指数不折算汇率），基金为累计净值涨跌（含分红再投资），对比用于看走势强弱，不是严格同口径的业绩归因。「纳指」为纳斯达克 100 指数（东方财富该接口无纳斯达克综合指数数据，故不以综合指数冒充）。</p>
+    <p>不构成投资建议 · 过往收益不代表未来</p>
+    <p id="footDataNote">数据：东方财富 / 天天基金公开接口</p>
   </div>
 </footer>
 
@@ -1077,8 +1037,8 @@ function setLiveStatus(msg){
 function snapshotBanner(){
   if(!SNAP.meta)return;
   var t=SNAP.meta.snapshotAt?SNAP.meta.snapshotAt.replace("T"," ").slice(0,16):"";
-  $("dataBannerText").textContent="数据来源：东方财富 / 天天基金公开接口，与完整版同源。内置快照打包于 "+t+"（净值日期 "+(SNAP.meta.navDate||"—")+"）；排行榜、基金详情、净值 K 线与指数数据会在打开时从公开接口直连刷新，成功后在本行右侧标注拉取时间，直连失败则继续显示快照。持仓为基金定期报告披露口径。";
-  $("footDataNote").textContent="数据说明：基金与经理数据来自东方财富 / 天天基金公开接口（快照打包于 "+t+"，净值日期 "+(SNAP.meta.navDate||"—")+"，打开页面时会尝试直连刷新）；最大回撤与年化波动由净值历史实算；经理能力评分为东方财富公开评分；持仓来自基金定期报告披露（F10 持仓明细）。";
+  $("dataBannerText").textContent="东方财富 / 天天基金 · 快照 "+t+" · 净值 "+(SNAP.meta.navDate||"—");
+  $("footDataNote").textContent="数据：东方财富 / 天天基金公开接口 · 回撤与波动由累计净值实算";
 }
 </script>
 
@@ -1176,7 +1136,7 @@ function tenureYears(days){if(!days)return "—";return (days/365).toFixed(1)+" 
 function renderMgrRank(){
   if(!SNAP.meta||!SNAP.meta.leaders){return;}
   var L=SNAP.meta.leaders[leaderPeriod];
-  $("mgrMethod").textContent=L.methodology+"。点击任意一位经理，查看其在管基金、东方财富能力评分与公开档案简介。";
+  $("mgrMethod").textContent=L.methodology;
   $("mgrRankBody").innerHTML=L.items.map(function(it,i){
     return '<tr class="clickable" data-mgr="'+it.managerId+'" tabindex="0" role="button" aria-label="查看'+esc(it.name)+'主页">'
       +'<td><span class="rankno'+(i<3?" top":"")+'">'+(i+1)+'</span></td>'
@@ -1186,7 +1146,7 @@ function renderMgrRank(){
       +'<td class="num '+pctClass(it.periodReturn)+'">'+fmtPct(it.periodReturn)+'</td>'
       +'<td class="num hide-m">'+tenureYears(it.tenureDays)+'</td></tr>';
   }).join("");
-  $("mgrRankNote").textContent=(L.asOf?("净值日期 "+L.asOf+"。"):"")+"榜单由东方财富公开数据按上述口径聚合，经理在管基金以东方财富基金经理档案为准。过往收益不代表未来表现。";
+  $("mgrRankNote").textContent=(L.asOf?("净值日期 "+L.asOf+" · "):"")+"过往收益不代表未来";
   $("mgrRankBody").querySelectorAll("tr[data-mgr]").forEach(function(tr){
     tr.addEventListener("click",function(e){
       if(e.target&&e.target.hasAttribute&&e.target.hasAttribute("data-gofund"))return;
@@ -1369,12 +1329,12 @@ function renderFundRank(){
 
 /* ==================== 基金分类 ==================== */
 var CAT_INFO={
-  all:{label:"全部",desc:"全市场基金近 1 年收益前 50。先想清楚自己能承受多大波动，再在大类里挑产品。"},
-  gp:{label:"股票型",desc:"股票仓位不低于 80%，弹性与波动都最大。适合投资期限 3 年以上、能接受阶段性大幅回撤的投资者。"},
-  hh:{label:"混合型",desc:"股债灵活配置，仓位由经理判断。经理风格差异最明显的类别——买混合型，本质上是在买经理本人。"},
-  zq:{label:"债券型",desc:"以债券为主要资产，波动小、收益稳，是组合里的「压舱石」。重点看信用下沉程度与久期管理，而非短期收益排名。"},
-  zs:{label:"指数型",desc:"被动跟踪指数，费率低、透明度高。选指数基金先选指数本身，经理的跟踪误差只是次要差异。"},
-  qdii:{label:"QDII",desc:"投资海外市场，多一层汇率与海外市场波动。适合做全球分散配置，申赎到账时间通常更长。"}
+  all:{label:"全部",desc:"近 1 年收益前列"},
+  gp:{label:"股票型",desc:"股票仓位 ≥80%，波动最大"},
+  hh:{label:"混合型",desc:"股债灵活配置，看经理"},
+  zq:{label:"债券型",desc:"以债券为主，波动小"},
+  zs:{label:"指数型",desc:"跟踪指数，费率低"},
+  qdii:{label:"QDII",desc:"海外市场，含汇率波动"}
 };
 var curCat="all";
 (function(){
@@ -1393,7 +1353,7 @@ function renderCat(){
   $("catDesc").textContent=info.desc+(counts&&counts[curCat]?" 该类共 "+counts[curCat]+" 只基金在册。":"");
   if(SNAP.rankings&&SNAP.rankings["all:1nzf"]){
     var total=SNAP.rankings["all:1nzf"].total;
-    $("catSummary").textContent="全市场共 "+total+" 只开放式基金在册（东方财富排行口径），下方为各类近 1 年收益前列的真实名单。点卡片进基金详情页看 K 线、持仓与指数对比。";
+    $("catSummary").textContent="全市场 "+total+" 只基金";
   }
   if(!data){$("catGrid").innerHTML='<p class="loading-note">分类数据载入中…</p>';renderCatRank();return;}
   $("catGrid").innerHTML=data.rows.slice(0,12).map(function(r){
@@ -1479,7 +1439,7 @@ function renderFundDetail(code,resetKline){
     +'<div><div class="k">申购费率</div><div class="v small">'+(d.rate!==null&&d.rate!==undefined?fmtNum(d.rate,2)+"%":"暂无数据")+(d.sourceRate&&d.sourceRate!==d.rate?'（原 '+fmtNum(d.sourceRate,2)+'%）':"")+'</div></div>'
     +'<div><div class="k">加入对比</div><div style="padding-top:4px">'+fundRowCmp(code)+'</div></div>'
     +'</div>'
-    +'<p class="legend">昨日 / 近 3 日 / 近 1 周 / 近 1 月由累计净值序列实算（复权口径，分红日不假摔）；阶段涨幅为东方财富官方口径；最大回撤与年化波动由累计净值历史实算（复权口径）。'+(isStub?' 详情数据正在直连拉取，稍候自动刷新本页。':"")+'</p>'
+    +(isStub?'<p class="legend">详情直连拉取中…</p>':"")
     +'<div id="minePanel"></div>'
     +'<div id="klinePanel"></div>'
     +'<div id="holdPanel"></div>'
@@ -1500,12 +1460,12 @@ function renderFundDetail(code,resetKline){
 function renderFundMgrPanel(d){
   var el=$("fundMgrPanel");if(!el)return;
   if(!d.managers||!d.managers.length){el.innerHTML="";return;}
-  el.innerHTML='<div class="panel"><h3>现任基金经理与能力评分</h3>'+d.managers.map(function(mg){
+  el.innerHTML='<div class="panel"><h3>基金经理</h3>'+d.managers.map(function(mg){
     return '<div style="margin-bottom:14px"><button class="manager-link" type="button" data-gomgr="'+esc(mg.id)+'"><b style="font-size:15.5px">'+esc(mg.name)+'</b></button>'
       +'<span class="company"> 查看主页 ›</span>'
       +(mg.workTime?'<div class="company">任职时长 '+esc(mg.workTime)+(mg.fundSize?' · 在管规模 '+esc(mg.fundSize):"")+'</div>':"")
       +'<div style="margin-top:6px">'+powerBars(mg)+'</div></div>';
-  }).join("")+'<p class="legend">能力评分为东方财富公开评分（经验值 / 收益率 / 抗风险 / 稳定性 / 择时能力，0–100）。点经理名进经理主页。</p></div>';
+  }).join("")+'</div>';
   el.querySelectorAll("[data-gomgr]").forEach(function(b){b.addEventListener("click",function(){openManager(b.getAttribute("data-gomgr"));});});
 }
 
@@ -1527,7 +1487,7 @@ function renderKlinePanel(d,reset){
     if(KL.winStart+KL.winCount>KL.candles.length)KL.winStart=Math.max(0,KL.candles.length-KL.winCount);
     KL.pin=Math.max(0,Math.min(KL.candles.length-1,keepPin>=0?keepPin:KL.candles.length-1));
   }
-  el.innerHTML='<div class="panel"><h3>净值 K 线（累计净值合成）</h3>'
+  el.innerHTML='<div class="panel"><h3>净值走势</h3>'
     +'<div class="ctlrow" role="group" aria-label="K线模式">'
     +'<button class="ctl-btn" type="button" data-klmode="line" aria-pressed="'+(KL.mode==="line")+'">走势</button>'
     +'<button class="ctl-btn" type="button" data-klmode="candle" aria-pressed="'+(KL.mode==="candle")+'">蜡烛</button>'
@@ -1548,7 +1508,7 @@ function renderKlinePanel(d,reset){
     +'<div class="kline-readout" id="klReadout"></div>'
     +'<canvas id="klineCanvas" height="300" aria-label="基金净值K线图"></canvas>'
     +'<canvas id="klineAxis" height="58" aria-label="K线时间轴，可拖动窗口"></canvas>'
-    +'<p class="legend">操作：在图上拖动只移动选中的点，快慢都跟手；把点推到左右边缘继续往外推，窗口自动平移，可一路拖到任意历史日期；松手后读数停在最后触碰的点。底部时间轴可拖动平移、拖两端把手拉伸区间。口径：基金每日只公布一个净值，无盘中价与成交量，K 线由累计净值序列合成（日K 开=上一净值日、收=当日；周/月K 为期内首末与最高最低），不冒充交易所行情。</p></div>';
+    +'<p class="legend">K 线由累计净值合成，可拖动查看。</p></div>';
   el.querySelectorAll("[data-klmode]").forEach(function(b){b.addEventListener("click",function(){KL.mode=b.getAttribute("data-klmode");preserveScroll(function(){renderKlinePanel(d,false);});});});
   el.querySelectorAll("[data-klperiod]").forEach(function(b){b.addEventListener("click",function(){
     KL.period=b.getAttribute("data-klperiod");rebuildCandles(d);
@@ -1906,7 +1866,7 @@ function renderBenchPanel(d){
   var el=$("benchPanel");if(!el)return;
   var comp=computeBenchmarks(d);
   if(!comp||!comp.items.length){
-    el.innerHTML='<div class="panel"><h3>与大盘指数对比</h3><p class="company">指数数据载入中…</p></div>';return;
+    el.innerHTML='<div class="panel"><h3>与指数对比</h3><p class="company">指数数据载入中…</p></div>';return;
   }
   var isBondLike=/债券|货币|纯债|短债/.test(d.type||"");
   var sel=null;
@@ -1929,7 +1889,7 @@ function renderBenchPanel(d){
   }).join("");
   var insights=[];
   comp.items.forEach(function(it){benchInsightLines(it).forEach(function(s){insights.push(s+"。");});});
-  el.innerHTML='<div class="panel"><h3>与大盘指数对比</h3>'
+  el.innerHTML='<div class="panel"><h3>与指数对比</h3>'
     +(isBondLike?'<p class="pf-hint" style="margin-bottom:12px">本基金为债券/货币型，与股票指数的风险收益特征不同：熊市年份跑赢股指多因股指下跌，不代表权益投资能力；以下对比仅作市场背景参考。</p>':"")
     +'<div class="bench-legend"><span class="bl"><span class="sw" style="background:'+(cssVar("--accent")||"#2563eb")+'"></span>本基金</span>'
     +BENCH_DEFS.map(function(def){return '<span class="bl"><span class="sw" style="background:'+def.color+'"></span>'+esc(def.name)+'</span>';}).join("")+'</div>'
@@ -1949,7 +1909,7 @@ function renderBenchPanel(d){
     +'<div class="table-scroll"><table><thead><tr><th>年度</th><th class="num">本基金</th><th class="num">'+esc(sel.def.short)+'</th><th class="num">结果</th><th class="num">超额</th></tr></thead><tbody>'+yearRows+'</tbody></table></div>'
     +'<h3 style="margin-top:16px;font-size:15px">分析结论（由上述实算数字生成）</h3>'
     +'<ul class="insight-list">'+insights.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ul>'
-    +'<p class="legend">口径：指数为价格指数点位涨跌（不含分红、美元指数不折汇率），基金为累计净值涨跌（含分红再投资）；「纳指」为纳斯达克 100。成立来一行以当前选中指数的对齐口径展示本基金累计涨幅。</p></div>';
+    +'<p class="legend">指数为价格指数，基金为累计净值（含分红）。</p></div>';
   el.querySelectorAll("[data-benchrange]").forEach(function(b){b.addEventListener("click",function(){BENCH_RANGE=b.getAttribute("data-benchrange");preserveScroll(function(){renderBenchPanel(d);});});});
   el.querySelectorAll("[data-benchsel]").forEach(function(b){b.addEventListener("click",function(){benchSelKey=b.getAttribute("data-benchsel");preserveScroll(function(){renderBenchPanel(d);});});});
   drawBenchChart(comp);
@@ -2062,7 +2022,7 @@ function mineScaleItem(d){
   var s=d.scaleYi,level="ok",text="";
   if(s<0.5){
     level="bad";
-    text="迷你基金：最新规模仅 "+fmtNum(s,2)+" 亿元，低于 0.5 亿元（5000 万元）。公募基金合同通行条款：连续 60 个工作日规模低于 5000 万元，基金可以被清盘——规模在这个区间，清盘风险是实打实的，不是吓唬人。";
+    text="迷你基金：规模仅 "+fmtNum(s,2)+" 亿元，低于 0.5 亿元，有清盘风险。";
   }else if(s<2){
     level="warn";
     text="规模偏小：最新规模 "+fmtNum(s,2)+" 亿元。不到 2 亿元的基金，固定运营费用摊到每份上更高，大额赎回也更容易冲击净值。";
@@ -2150,7 +2110,7 @@ function mineNavItem(d){
   var level="ok",text="";
   if(pctv>=90){
     level="warn";
-    text="当前累计净值 "+fmtNum(last.y,4)+"，处于近 3 年区间的第 "+pctv.toFixed(0)+" 分位——近 3 年九成以上的净值日都比现在低，也就是刚走完一段强势期、位置在历史高位。位置高不等于马上跌，但此时买入要接受更大的波动与回撤可能，别把近一段的涨幅当常态。";
+    text="累计净值 "+fmtNum(last.y,4)+"，近 3 年第 "+pctv.toFixed(0)+" 分位，位置偏高。";
   }else if(pctv>=75){
     text="当前累计净值 "+fmtNum(last.y,4)+"，处于近 3 年区间的第 "+pctv.toFixed(0)+" 分位，位置偏高（近 3 年四分之三以上的净值日低于现值），但还没到最高一成区间。";
   }else{
@@ -2217,8 +2177,7 @@ function mineOverlapItem(code){
   var others=(typeof compareSet!=="undefined"&&Array.isArray(compareSet))?compareSet.filter(function(c){return c!==code;}):[];
   if(!others.length){
     return {key:"overlap",title:T,level:"na",
-      text:"暂无对比对象，这一项还测不了——重叠是两只基金之间的事，单只基金无从谈起。",
-      basis:"把其它基金加入底部对比栏后，这里会逐只测它与本基金的重仓 / 行业重合度（重仓未同时载入时退到类型与主题口径）。在有效前沿页选基点「计算」前，也会对整组基金跑同一项检查。"};
+      text:"暂无对比对象。",basis:"加入对比栏后逐只测重合度。"};
   }
   var rank={bad:3,warn:2,ok:1,na:0},worst="ok";
   var lines=others.map(function(o){
@@ -2227,8 +2186,8 @@ function mineOverlapItem(code){
     if(rank[lv]>rank[worst])worst=lv;
     return "与 "+mineNameOf(o)+"（"+o+"）："+minePairVerdict(p.level)+"。"+minePairText(p);
   });
-  return {key:"overlap",title:T,level:worst,text:"与对比栏中其它基金逐只比对（最差一对决定本项等级）：",lines:lines,
-    basis:"重合度口径：两只基金前十大重仓中共同标的的权重取较小值加总（行业同理）；重仓未同时载入时退到基金类型与名称主题口径，依据已在每行注明。同时持有高度重叠的两只，涨跌基本同向，不构成分散。"};
+  return {key:"overlap",title:T,level:worst,text:"与对比栏逐只比对：",lines:lines,
+    basis:"前十大重仓共同标的权重取小加总；未载入时退到类型/主题口径。"};
 }
 /* ---------- 汇总与渲染 ---------- */
 function mineForFund(code,withOverlap){
@@ -2253,8 +2212,7 @@ function mineItemsHtml(items){
 function renderMinePanel(d){
   var el=$("minePanel");if(!el||!d)return;
   var items=mineForFund(d.code,true);
-  el.innerHTML='<div class="panel"><h3>买之前先排雷</h3>'
-    +'<p class="company" style="margin:0 0 6px">平台不只帮你算「怎么买更优」，也逐项查这只基金有没有该避开的硬伤。四项全部列出：没问题的标「通过」，数据不够的如实标「数据不足，暂无法判断」，不猜、不编。全部结论按下方写明的口径，对现有数据实算或读取得出，是规则检查，不是 AI 判断。</p>'
+  el.innerHTML='<div class="panel"><h3>排雷</h3>'
     +mineItemsHtml(items)+'</div>';
 }
 /* ---------- 第 4 步：计算前排雷 ---------- */
@@ -2277,21 +2235,17 @@ function efMineRenderGate(rep){
   var fundHtml=rep.funds.map(function(f){
     return '<h4 style="margin:16px 0 2px;font-size:15px">'+esc(f.name)+'（'+esc(f.code)+'）</h4>'+mineItemsHtml(f.items);
   }).join("");
-  box.innerHTML='<div class="panel" style="margin-top:0"><h3>计算前先排雷</h3>'
-    +'<p class="company" style="margin:0 0 8px">先查雷再算前沿：整组先查持仓 / 赛道重叠，逐只再查规模、经理稳定性、净值分位。排雷只提示风险，不替你做决定；每项的口径与依据都写在条目下方。'
-    +(rep.blocking.length?'<b style="color:var(--red)">已检出 '+rep.blocking.length+' 对高度重叠，计算已被拦下，先在弹窗里确认。</b>':'未检出高度重叠，已继续计算。')+'</p>'
-    +'<h4 style="margin:10px 0 2px;font-size:15px">整组重叠（两两比对）</h4>'+pairHtml+fundHtml+'</div>';
+  box.innerHTML='<details class="more"><summary>排雷检查'+(rep.blocking.length?' · '+rep.blocking.length+' 对高度重叠':' · 无高度重叠')+'</summary><div class="more-body">'
+    +pairHtml+fundHtml+'</div></details>';
 }
 function efMineOpenModal(rep){
   var body=$("efMineModalBody");if(!body)return;
   var list=rep.blocking.map(function(p){return '<p style="margin:0 0 8px">· '+esc(efMinePairLine(p).text)+'</p>';}).join("");
-  body.innerHTML='<p style="margin:0 0 10px">你选的这组基金里，有 '+rep.blocking.length+' 对被检出<b>赛道 / 类型高度重叠</b>：</p>'+list
-    +'<p style="margin:0 0 8px"><b>为什么这不叫分散：</b>重叠高的两只基金，涨的时候一起涨、跌的时候一起跌，组合波动不会因为多买一只而明显降下来——等于同一份风险买了两次。真正起分散作用的，是把其中一只换成不同赛道、不同类型的基金。</p>'
-    +'<p class="company" style="margin:0">其余排雷项（规模、经理稳定性、净值分位与全部两两重叠）已列在下方「计算前排雷检查」清单里。确认继续后照常计算，排雷不会替你改选基。</p>';
+  body.innerHTML='<p style="margin:0 0 10px">'+rep.blocking.length+' 对高度重叠，涨跌基本同向，不构成分散：</p>'+list;
   $("efMineModal").hidden=false;
   $("efMineBack").onclick=function(){
     $("efMineModal").hidden=true;
-    var st=$("efStatus");if(st)st.textContent="已取消计算：先调整选基（把重叠的那只换成不同赛道 / 类型），再点计算。";
+    var st=$("efStatus");if(st)st.textContent="已取消，先调整选基。";
   };
   $("efMineGo").onclick=function(){$("efMineModal").hidden=true;efCompute();};
 }
@@ -2312,7 +2266,7 @@ function efMineGateRun(){
   var status=$("efStatus");
   if(codes.length<2){if(status)status.textContent="至少选 2 只基金才能计算。";return;}
   efMineBusy=true;
-  if(status)status.textContent="正在载入所选基金数据，先跑一遍计算前排雷检查…";
+  if(status)status.textContent="排雷检查中…";
   Promise.all(codes.map(efEnsureDetail)).then(function(){
     var kicked=codes.filter(function(c){var d=getDetail(c);return d&&d.holdings===null;});
     kicked.forEach(function(c){liveLoadDetail(c);});
@@ -2617,7 +2571,7 @@ function renderMgrCompare(){
   area.innerHTML='<div class="tablebox"><div class="table-scroll"><table class="mcmp"><thead>'+head+'</thead><tbody>'
     +companyRow+powerAvgRow+dimRows+repRow+excessPeerRow+excessIdxRow+avg1yRow+tenureRow+bestRow+scaleRow+countRow+styleRow+fundsRow+footRow
     +'</tbody></table></div></div>'
-    +'<p class="legend">金色底 = 该行最优值。综合实力评分与五维（经验值 / 收益率 / 抗风险 / 稳定性 / 择时能力）为东方财富公开评分，取自各经理代表基金详情，详情直连载入后自动补齐；任期超额 = 代表基金任期收益减同类平均 / 沪深300同期收益（东方财富任期收益公开统计）；在管基金近1年平均收益只统计已载入详情的基金，未载入的不计入。从业年限、任期最佳回报、在管规模与在管基金数来自东方财富 / 天天基金经理档案；在管基金的近 1 年 / 近 3 年收益取已载入的基金详情（净值实算）或排行口径，未载入详情的基金显示「暂无数据」，点基金名进详情页可直连查看。风格标签由代表基金的实算指标生成（年化波动 / 股票仓位 / 前十大重仓集中度），代表基金详情载入后自动补齐。过往收益不代表未来表现。</p>';
+    +'<p class="legend">金色底 = 该行最优值 · 评分来自东方财富</p>';
   area.querySelectorAll("[data-gofund]").forEach(function(b){b.addEventListener("click",function(){openFund(b.getAttribute("data-gofund"));});});
   area.querySelectorAll("[data-gomgr]").forEach(function(b){b.addEventListener("click",function(){openManager(b.getAttribute("data-gomgr"));});});
   area.querySelectorAll("[data-mgrrm]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-mgrrm");preserveScroll(function(){toggleMgrCompare(id);});});});
@@ -2848,18 +2802,17 @@ function renderCompare(){
   });
   var ai=buildAdvice(list,mgrIdOf,mgrNameOf);
   var profileBlock=profile?buildProfileAdvice(list,mgrIdOf)
-    :'<p class="pf-hint">设置你的投资风格后，这里会排在最前面按你的风险偏好给定制建议（回撤上限、单只仓位上限都会算进去）。<button class="linklike" type="button" id="pfOpenFromCmp">去设置我的投资风格 →</button></p>';
+    :'<p class="pf-hint"><button class="linklike" type="button" id="pfOpenFromCmp">设置投资风格，看定制建议 →</button></p>';
   area.innerHTML=
-    '<div class="panel" style="margin-top:0"><h3>（一）基本面与业绩风险指标对比</h3>'
+    '<div class="panel" style="margin-top:0"><h3>指标对比</h3>'
     +'<div class="table-scroll"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'
-    +'<p class="legend">金色底 = 该行最优值。指标为东方财富公开数据：阶段收益为官方口径，最大回撤与年化波动由净值历史实算；未载入详情的基金显示「暂无数据」，不做估算填充（详情正在后台直连补齐，完成后本页自动刷新）。</p></div>'
-    +'<div class="panel"><h3>（二）基金经理对比：东方财富能力评分</h3><div class="mgr-cmp">'+mgrCards+'</div></div>'
-    +'<div class="ai-box"><h3>（三）参考建议（规则生成）</h3>'
-    +'<p class="company" style="margin-bottom:10px">以下建议由页面内置规则基于本次对比基金的真实指标（收益、实算回撤与波动、经理稳定性评分）自动生成，逻辑透明、可复核，不构成投资建议。</p>'
+    +'<p class="legend">金色底 = 该行最优值 · 回撤与波动由累计净值实算</p></div>'
+    +'<div class="panel"><h3>基金经理</h3><div class="mgr-cmp">'+mgrCards+'</div></div>'
+    +'<div class="ai-box"><h3>参考建议</h3>'
     +profileBlock
-    +(profile?'<p class="company" style="margin:0 0 4px">—— 以下为不区分个人画像的通用三档建议，可作对照参考 ——</p>':"")
+    +(profile?'<p class="company" style="margin:0 0 4px">通用三档（对照）</p>':"")
     +ai
-    +'<p style="margin-top:14px;font-size:12.5px;color:var(--muted)">免责声明：本平台仅提供信息展示与分析工具，不构成投资建议；过往业绩不代表未来表现，投资有风险，决策需谨慎。</p></div>'
+    +'</div>'
     +aiChatHtml(list);
   area.querySelectorAll("[data-gofund]").forEach(function(b){b.addEventListener("click",function(){openFund(b.getAttribute("data-gofund"));});});
   area.querySelectorAll("[data-gomgr]").forEach(function(b){b.addEventListener("click",function(){openManager(b.getAttribute("data-gomgr"));});});
@@ -2886,9 +2839,9 @@ function buildAdvice(list,mgrIdOf,mgrNameOf){
   function volTxt(f){return f.volatility!==null&&f.volatility!==undefined?f.volatility.toFixed(1)+"%":"暂无数据";}
   function stabTxt(f){var id=mgrIdOf(f);var s=id?mgrStability(id):null;return s===null?"暂无评分":s.toFixed(0)+" 分";}
   var html=
-    '<h4>如果你风险承受能力较低，想稳稳地赚点钱 → 选「'+esc(safe.name)+'」</h4><p>它的历史最大回撤 '+ddTxt(safe)+'、年化波动 '+volTxt(safe)+'，是这组里波动相对小的；经理'+esc(mgrNameOf(safe))+'的东方财富稳定性评分 '+stabTxt(safe)+'，拿着不容易被短期涨跌吓出局。</p>'
-    +'<h4>如果你想要攻守平衡、长期拿得住 → 选「'+esc(steady.name)+'」</h4><p>它的近 1 年收益 '+fmtPct(steady.syl1y)+'、最大回撤 '+ddTxt(steady)+'，经理'+esc(mgrNameOf(steady))+'稳定性评分 '+stabTxt(steady)+'，属于攻守相对平衡的打法，适合做组合的核心仓位。</p>'
-    +'<h4>如果你能承受大涨大跌，想博更高弹性 → 选「'+esc(aggr.name)+'」</h4><p>它的近 1 年收益 '+fmtPct(aggr.syl1y)+'，弹性是这组里最强的；经理'+esc(mgrNameOf(aggr))+'。代价同样明确：最大回撤 '+ddTxt(aggr)+'、波动 '+volTxt(aggr)+'，前提是你真能扛住中途的颠簸不下车。</p>';
+    '<h4>求稳 →「'+esc(safe.name)+'」</h4><p>最大回撤 '+ddTxt(safe)+' · 波动 '+volTxt(safe)+' · 经理'+esc(mgrNameOf(safe))+'稳定性 '+stabTxt(safe)+'</p>'
+    +'<h4>攻守平衡 →「'+esc(steady.name)+'」</h4><p>近 1 年 '+fmtPct(steady.syl1y)+' · 最大回撤 '+ddTxt(steady)+' · 经理'+esc(mgrNameOf(steady))+'稳定性 '+stabTxt(steady)+'</p>'
+    +'<h4>博弹性 →「'+esc(aggr.name)+'」</h4><p>近 1 年 '+fmtPct(aggr.syl1y)+' · 最大回撤 '+ddTxt(aggr)+' · 波动 '+volTxt(aggr)+' · 经理'+esc(mgrNameOf(aggr))+'</p>';
   var anchor=steady,partner=(aggr&&aggr.code!==anchor.code)?aggr:pick("aggr",[anchor.code]);
   if(partner&&partner.code!==anchor.code){
     function wScore(f){var v=f.volatility!==null&&f.volatility!==undefined?f.volatility:20;var id=mgrIdOf(f);var s=id?mgrStability(id):null;return Math.max(10,(f.syl1y||0)+(100-v)+(s===null?60:s));}
@@ -2898,7 +2851,7 @@ function buildAdvice(list,mgrIdOf,mgrNameOf){
     var cB=CMP_COLORS[list.findIndex(function(f){return f.code===partner.code;})];
     html+='<div class="verdict"><b>组合配比建议：'+wA+'%「'+esc(anchor.name)+'」 + '+wB+'%「'+esc(partner.name)+'」</b>'
       +'<div class="splitbar" aria-hidden="true"><div style="width:'+wA+'%;background:'+cA+'">'+wA+'% '+esc(anchor.name)+'</div><div style="width:'+wB+'%;background:'+cB+'">'+wB+'% '+esc(partner.name)+'</div></div>'
-      +'<p style="margin:6px 0 0">理由：以回撤与稳定性更优的「'+esc(anchor.name)+'」打底拿大头，压住组合整体回撤；再用弹性更强的「'+esc(partner.name)+'」做卫星仓位，保留向上进攻的空间。配比按两只的收益、波动与经理稳定性评分加权、取整到 10% 得出，实际下单前请结合你自己的期限与仓位纪律再决定。</p></div>';
+      +'</div>';
   }
   return html;
 }
@@ -2920,17 +2873,13 @@ function aiChatHtml(list){
   var cfg=aiCfg();
   var chips=['为啥推荐这几只里的第一选择？','哪只最适合长期拿？','这组最大的风险在哪？','帮我用一句话总结结论']
     .concat(list.map(function(f){return '为啥不选「'+f.name+'」？';}));
-  return '<div class="panel ai-chat"><h3>（四）和 AI 讨论：为啥选、为啥不选</h3>'
-    +'<p class="company" style="margin:0 0 10px">'+(cfg&&cfg.key
-      ?'已接入大模型（'+esc(cfg.model||"")+'），回答会带上本次对比的全部指标一起讨论。'
-      :'当前是本地解读模式：回答基于本次对比的真实指标（收益 / 回撤 / 波动 / 经理评分）现场生成。想自由追问，可在下方接入你自己的大模型 API。')
-    +' AI 的话只作讨论参考，不构成投资建议。</p>'
+  return '<div class="panel ai-chat"><h3>和 AI 讨论</h3>'
+    +'<p class="company" style="margin:0 0 10px">'+(cfg&&cfg.key?'已接入 '+esc(cfg.model||""):'本地解读（基于本次指标）')+'</p>'
     +'<div class="ai-msgs" id="aiMsgs"></div>'
     +'<div class="ai-chips">'+chips.map(function(c){return '<button class="ai-chip" type="button" data-aiq="'+esc(c)+'">'+esc(c)+'</button>';}).join("")+'</div>'
     +'<div class="ai-inputrow"><input id="aiInput" type="text" placeholder="问 AI：比如「第二只和第一只差在哪」「我只能拿一年选哪只」" autocomplete="off"/>'
     +'<button class="btn" type="button" id="aiSend">发送</button></div>'
-    +'<details class="ai-cfg"><summary>接入真正的 AI 大模型（可选，密钥只存你自己浏览器）</summary>'
-    +'<p style="margin:10px 0 0">推荐用 <b>DeepSeek</b>：中文讨论质量好、响应快、价格低，已实测可从本页直连。点下面任意一家自动填好地址和模型，再粘贴你在该厂商申请的密钥即可。</p>'
+    +'<details class="ai-cfg"><summary>接入 AI 大模型（可选）</summary>'
     +'<div class="ai-chips" style="margin-top:8px">'
     +'<button class="ai-chip" type="button" data-aipreset="deepseek">DeepSeek（推荐）</button>'
     +'<button class="ai-chip" type="button" data-aipreset="qwen">通义千问</button>'
@@ -2941,7 +2890,7 @@ function aiChatHtml(list){
     +'<label>API 密钥<input id="aiKey" type="password" placeholder="'+(cfg&&cfg.key?"已保存，留空表示不修改":"粘贴你的 API Key")+'" autocomplete="off"/></label>'
     +'<div style="display:flex;gap:8px"><button class="btn small" type="button" id="aiCfgSave">保存并启用</button>'
     +'<button class="btn small ghost" type="button" id="aiCfgClear">清除密钥</button></div>'
-    +'<p style="margin:0">本站是纯静态页面、没有服务器，密钥只保存在你这台设备的浏览器里，请求由你的浏览器直连模型厂商。没有密钥也能用上面的本地解读。费用按你与模型厂商的计费走，本站不经手。</p>'
+    +'<p style="margin:0" class="company">密钥只存本机浏览器。</p>'
     +'</div></details></div>';
 }
 function aiRenderMsgs(){
@@ -3284,16 +3233,15 @@ function matchBadgeHtml(f){
 }
 function buildProfileAdvice(list,mgrIdOf){
   var scored=list.map(function(f){return {f:f,s:matchScoreFor(f)};}).filter(function(x){return x.s!==null;}).sort(function(a,b){return b.s-a.s;});
-  if(!scored.length)return '<p class="pf-hint">这组基金的真实详情尚在直连载入，载入完成后这里会按你的画像给定制建议。</p>';
+  if(!scored.length)return '<p class="pf-hint">详情载入中…</p>';
   var best=scored[0].f;
   var over=list.filter(function(f){var d=getDetail(f.code);return d&&d.maxDrawdown!==null&&d.maxDrawdown>profile.dd;});
   var h='<div class="verdict" style="margin:0 0 16px"><b>按你的画像定制 · '+RISK_LABELS[profile.risk]+'型 / 回撤上限 '+profile.dd+'% / 期限 '+HOR_LABEL[profile.horizon]+' / 目标：'+GOAL_LABEL[profile.goal]+'</b>';
   h+='<p style="margin:8px 0 0">这组里最适合你的是「'+esc(best.name)+'」，与你匹配度 '+scored[0].s+'%。'+esc(matchReasonFor(best))+'。</p>';
   if(over.length){
-    h+='<p style="margin:6px 0 0">⚠ <b>超出你的回撤承受：</b>'+over.map(function(f){var d=getDetail(f.code);return '「'+esc(f.name)+'」历史最大回撤 '+d.maxDrawdown.toFixed(1)+'%';}).join('、')+'，都超过你设的 '+profile.dd+'% 上限。不是完全不能买，但要么压低仓位，要么先确认跌到那个幅度时你是否真的拿得住。</p>';
+    h+='<p style="margin:6px 0 0">⚠ 超出回撤上限 '+profile.dd+'%：'+over.map(function(f){var d=getDetail(f.code);return '「'+esc(f.name)+'」−'+d.maxDrawdown.toFixed(1)+'%';}).join('、')+'</p>';
   }
-  if(profile.sens===3)h+='<p style="margin:6px 0 0">你属于<b>高涨跌敏感</b>：跌几个点就容易睡不着。这类画像最怕在高波动品种上情绪化赎回——建议分批买入、少看短期净值，并优先考虑波动更低的那只。</p>';
-  else if(profile.sens===1)h+='<p style="margin:6px 0 0">你的<b>涨跌敏感度低</b>、拿得住波动，这是长期持有高弹性基金的先天优势，不必为了短期涨跌频繁换仓。</p>';
+  if(profile.sens===3)h+='<p style="margin:6px 0 0">涨跌敏感度高：优先低波动，分批买入。</p>';
   if(scored.length>1){
     var partner=scored[1].f;
     var tot=scored[0].s+scored[1].s;
@@ -3306,11 +3254,8 @@ function buildProfileAdvice(list,mgrIdOf){
     var cB=CMP_COLORS[list.findIndex(function(f){return f.code===partner.code;})];
     h+='<p style="margin:10px 0 0"><b>按你的仓位规则配比：'+wA+'%「'+esc(best.name)+'」 + '+wB+'%「'+esc(partner.name)+'」'+(rest>0?' + '+rest+'% 留作现金 / 其他低相关基金':'')+'</b></p>';
     h+='<div class="splitbar" aria-hidden="true"><div style="width:'+wA+'%;background:'+cA+'">'+wA+'%</div><div style="width:'+wB+'%;background:'+cB+'">'+wB+'%</div>'+(rest>0?'<div style="width:'+rest+'%;background:#8fa9bd">'+rest+'% 其他</div>':"")+'</div>';
-    h+='<p style="margin:6px 0 0">配比逻辑：先按两只的匹配度分权重，再用你设的<b>单只仓位上限'+(cap>=100?'（不限）':' '+cap+'%')+'</b>截断'+(rest>0?'，截下来的部分不硬塞给任何一只、留作分散，这也对应你「'+DIST_LABEL[profile.dist]+'」的持仓分布偏好':'')+'；匹配度由真实详情的实算回撤、波动与经理稳定性评分得出。'
-      +(profile.dist===3?'你偏好分散持有，实际组合建议在此基础上再补几只低相关品类凑到 6 只以上，而不是只押这两只。':'')
-      +(profile.dist===1?'你偏好集中持有，正好适合以首选基金为核心仓位的打法。':'')+'</p>';
   }
-  if(profile.horizon===1)h+='<p style="margin:6px 0 0">另外提醒：你的投资期限在 1 年以内，权益类基金的波动可能来不及修复；若这笔钱短期要用，请优先考虑低波动品种。</p>';
+  if(profile.horizon===1)h+='<p style="margin:6px 0 0">期限 1 年以内：优先低波动。</p>';
   h+='</div>';
   return h;
 }
@@ -3342,10 +3287,10 @@ function closeProfile(){$("profileModal").hidden=true;}
 function updateProfileEntry(){
   var b=$("profileEntry");
   if(profile){
-    b.textContent="我的投资风格："+RISK_LABELS[profile.risk]+"型 · 回撤上限 "+profile.dd+"% · 点此修改";
+    b.textContent="投资风格："+RISK_LABELS[profile.risk]+"型 · 回撤≤"+profile.dd+"%";
     b.classList.add("set");
   }else{
-    b.textContent="我的投资风格 · 未设置，点此定制推荐";
+    b.textContent="投资风格 · 未设置";
     b.classList.remove("set");
   }
   var bar=$("matchSortBar");if(bar)bar.hidden=!profile;
@@ -3512,7 +3457,7 @@ function renderMgrFull(){
   var pv=$("mgrFullPrev"),nx=$("mgrFullNext");
   if(pv)pv.addEventListener("click",function(){mgrFull.page--;renderMgrFull();anchorUnderNav(document.querySelector("#view-mgrfull .tablebox"));});
   if(nx)nx.addEventListener("click",function(){mgrFull.page++;renderMgrFull();anchorUnderNav(document.querySelector("#view-mgrfull .tablebox"));});
-  $("mgrFullNote").textContent="数据口径：完整排名基于东方财富 / 天天基金基金经理全量档案（共 "+MG_LIST.length+" 位在册经理），任期最佳回报、从业年限、在管规模、在管基金数均为档案公开字段，本页按所选指标实排，未收录或指标缺失者不做估算填充。与排行榜页的精选榜区别：精选榜（近 1 年 / 近 3 年）是按「全市场收益前 100 只基金归因到现任经理」的口径聚合的前 30 名，任期最佳口径与此处完整排名的默认排序一致。过往收益不代表未来表现。";
+  $("mgrFullNote").textContent="共 "+MG_LIST.length+" 位经理 · 过往收益不代表未来";
 }
 document.querySelectorAll("#mgrFullPills .pill").forEach(function(b){
   b.addEventListener("click",function(){
@@ -3614,8 +3559,7 @@ function renderFundFull(){
   $("fundFullMore").disabled=fundFull.loading||fundFull.exhausted;
   $("fundFullMore").textContent=fundFull.err?"重试加载更多":"加载更多（下一页 50 只）";
   $("fundFullAll").disabled=fundFull.loading||fundFull.exhausted;
-  $("fundFullNote").innerHTML=(fundFull.rows.length&&fundFull.nextPage>2||fundFull.exhausted?'<span class="live-dot"></span>超出快照前 50 名的部分由你的浏览器直连东方财富排行接口逐页拉取（每页 50 只），与排行榜同源同口径。':'<span class="snap-dot"></span>前 50 名来自内置快照（打包时点见页首横幅）；点「加载更多」后，后续名次由你的浏览器直连东方财富排行接口逐页拉取，与排行榜同源同口径。直连失败时会停留在已加载部分，不会用估算数据补位。')
-    +" 收益为正显示红色、为负显示绿色（红涨绿跌）。过往收益不代表未来表现。";
+  $("fundFullNote").textContent="过往收益不代表未来";
 }
 function rankFieldFor(sc){for(var i=0;i<RANK_SCS.length;i++)if(RANK_SCS[i].sc===sc)return RANK_SCS[i];return RANK_SCS[0];}
 $("fundFullBtn").addEventListener("click",function(){openFundFull(rankFt,rankSc,"fundrank");});
@@ -3655,7 +3599,7 @@ function renderCatRank(){
         +'<td>'+fundRowCmp(r.code)+'</td></tr>';
     }).join("")
     +'</tbody></table></div></div>'
-    +'<p class="legend">该分类共 '+(data.total||data.rows.length)+' 只基金在册，此处显示近 1 年收益前 20 名；点上方「查看完整排名」可逐页加载该分类的全部名次。净值日期 '+(data.rows[0]?data.rows[0].date:"")+'。收益为正显示红色、为负显示绿色（红涨绿跌）。过往收益不代表未来表现。</p>';
+    +'<p class="legend">近 1 年收益前 20 名 · 净值日期 '+(data.rows[0]?data.rows[0].date:"")+'</p>';
   bindCmpChecks(wrap);
   wrap.querySelectorAll("[data-gofund]").forEach(function(b){b.addEventListener("click",function(){openFund(b.getAttribute("data-gofund"));});});
   wrap.querySelectorAll("[data-gomgr]").forEach(function(b){b.addEventListener("click",function(){openManager(b.getAttribute("data-gomgr"));});});
@@ -3817,14 +3761,27 @@ function ucPersist(res){
       savedAt:new Date().toISOString()};
     window.localStorage.setItem(UC_KEY,JSON.stringify(payload));
     uc.saved=payload;
+    if(window.renderHomeStatus)window.renderHomeStatus();
   }catch(e){}
 }
 function ucRiskLabel(A){
-  if(A===null||A===undefined)return "两次测得不一致，见下方区间";
-  if(A<=0)return "风险中性 / 风险偏好（A ≤ 0）";
-  if(A<=2)return "相对能承受波动（0 < A ≤ 2）";
-  if(A<=4)return "典型的风险厌恶（2 < A ≤ 4）";
-  return "风险厌恶较强（A > 4）";
+  if(A===null||A===undefined)return "两次测得不一致";
+  if(A<=0)return "风险中性 / 偏好";
+  if(A<=2)return "相对能承受波动";
+  if(A<=4)return "典型风险厌恶";
+  return "风险厌恶较强";
+}
+function ucSavedResult(){
+  if(!uc.saved)return null;
+  var savedAns=(uc.saved.answers&&uc.saved.answers.length>=9)?uc.saved.answers:null;
+  var res=savedAns?ucCompute(savedAns):null;
+  if(!res){
+    res={ce1:uc.saved.ce1,ce2:uc.saved.ce2,ce1Lo:uc.saved.ce1-31.25,ce1Hi:uc.saved.ce1+31.25,ce2Lo:uc.saved.ce2-125,ce2Hi:uc.saved.ce2+125,
+      r1:uc.saved.ce1/UC_PRINCIPAL-1,r2:uc.saved.ce2/UC_PRINCIPAL-1,A1:uc.saved.A1,A2:uc.saved.A2,
+      diff:Math.abs(uc.saved.A1-uc.saved.A2),consistent:uc.saved.consistent,A:uc.saved.A,aAvg:uc.saved.aAvg,
+      A1lo:uc.saved.A1-0.14,A1hi:uc.saved.A1+0.14,A2lo:uc.saved.A2-0.14,A2hi:uc.saved.A2+0.14,offers:[]};
+  }
+  return res;
 }
 function ucOpen(){showView("utility");if(uc.mode==="home")renderUc();}
 function renderUc(){
@@ -3832,49 +3789,24 @@ function renderUc(){
   if(uc.mode==="quiz")return renderUcQuiz(area);
   if(uc.mode==="warn")return renderUcWarn(area);
   if(uc.mode==="result"&&uc.result)return renderUcResult(area,uc.result);
-  /* home */
-  var savedHtml="";
+  /* home：已测过直接显示结果，不再出现「开始测评」 */
   if(uc.saved){
-    var s=uc.saved;
-    savedHtml='<div class="panel"><h3>已保存的测评结果</h3>'
-      +'<p style="margin:0 0 6px">上次测得：<b>'+(s.consistent&&s.A!==null&&s.A!==undefined?("A = "+fmtA(s.A)):("A 在 "+fmtA(Math.min(s.A1,s.A2))+" – "+fmtA(Math.max(s.A1,s.A2))+" 之间"))+'</b>'
-      +'（A1 = '+fmtA(s.A1)+'，A2 = '+fmtA(s.A2)+'；CE1 = '+fmtMoney(s.ce1)+'，CE2 = '+fmtMoney(s.ce2)+')'
-      +(s.doubtful?' · <b>区间存疑</b>（第 10 题与前 9 题不一致）':"")
-      +(s.consistent?"":' · 两次测得不太一致')+'</p>'
-      +'<p class="company" style="margin:0 0 12px">保存时间：'+esc(String(s.savedAt||"").replace("T"," ").slice(0,16))+'。这份 A 与曲线已保存，供后面算最优组合时调用（这里只存不用）。</p>'
-      +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="ucViewSaved">查看我的曲线</button><button class="btn ghost" type="button" id="ucRestart2">重新测评</button></div></div>';
+    uc.result=ucSavedResult();uc.doubtful=!!uc.saved.doubtful;
+    return renderUcResult(area,uc.result);
   }
-  area.innerHTML='<div class="panel" style="margin-top:0"><h3>怎么测：10 道题，两个赌局交叉验证</h3>'
-    +'<p>每题二选一：左边是<b>稳拿一笔确定的钱</b>，右边是一个 <b>50% / 50% 的赌局</b>。没有「不知道」，每题必选一个；选错了可以点「返回上一题」改，改后后面的题目会按新答案重新出。</p>'
-    +'<p><b>第 1–5 题（赌局 G1）</b>：50% 拿 ¥24,000（+20%），50% 拿 ¥18,000（−10%），期望 ¥21,000（+5%），波动 σ = 15%。稳拿金额从 ¥20,000 起，按你的选择逐轮二分逼近，5 题后把你的确定性等价 CE1 压到约 ¥62.5 宽的区间。</p>'
-    +'<p><b>第 6–9 题（赌局 G2）</b>：50% 拿 ¥28,000（+40%），50% 拿 ¥16,000（−20%），期望 ¥22,000（+10%），波动 σ = 30%。同样二分 4 题，CE2 区间宽约 ¥250。两个赌局波动差一倍，却应该反推出同一个 A——对得上，才算交叉验证通过。</p>'
-    +'<p><b>第 10 题（一致性校验）</b>：稳拿 ¥20,000 对 50% 拿 ¥22,000 / 50% 拿 ¥18,000（期望也是 ¥20,000），用来核对你前面的回答是否自洽。</p>'
-    +'<p class="company">按你平时真实的取舍选，不要按「应该选哪个」选——选得越真实，曲线越贴合你。</p>'
-    +'<button class="btn" type="button" id="ucStart">开始第 1 题 →</button></div>'
-    +savedHtml;
+  area.innerHTML='<div class="panel" style="margin-top:0"><h3>10 道二选一</h3>'
+    +'<p>稳拿一笔确定的钱，还是 50% / 50% 赌一把。按真实取舍选。</p>'
+    +'<button class="btn" type="button" id="ucStart">开始测评</button></div>';
   $("ucStart").addEventListener("click",ucStartQuiz);
-  var vs=$("ucViewSaved");if(vs)vs.addEventListener("click",function(){
-    var savedAns=(uc.saved.answers&&uc.saved.answers.length>=9)?uc.saved.answers:null;
-    var res=savedAns?ucCompute(savedAns):null;
-    /* 若旧答案不完整，直接用保存的数值构造结果对象 */
-    if(!res){
-      res={ce1:uc.saved.ce1,ce2:uc.saved.ce2,ce1Lo:uc.saved.ce1-31.25,ce1Hi:uc.saved.ce1+31.25,ce2Lo:uc.saved.ce2-125,ce2Hi:uc.saved.ce2+125,
-        r1:uc.saved.ce1/UC_PRINCIPAL-1,r2:uc.saved.ce2/UC_PRINCIPAL-1,A1:uc.saved.A1,A2:uc.saved.A2,
-        diff:Math.abs(uc.saved.A1-uc.saved.A2),consistent:uc.saved.consistent,A:uc.saved.A,aAvg:uc.saved.aAvg,
-        A1lo:uc.saved.A1-0.14,A1hi:uc.saved.A1+0.14,A2lo:uc.saved.A2-0.14,A2hi:uc.saved.A2+0.14,offers:[]};
-    }
-    uc.result=res;uc.doubtful=!!uc.saved.doubtful;uc.mode="result";renderUc();
-  });
-  var rs=$("ucRestart2");if(rs)rs.addEventListener("click",ucStartQuiz);
 }
 function ucStartQuiz(){
   uc.mode="quiz";uc.qIndex=0;uc.answers=[];uc.q10Attempts=0;uc.doubtful=false;uc.result=null;
   renderUc();anchorUnderNav($("ucArea"));
 }
 function ucGambleInfo(qi){
-  if(qi<=4)return {label:"第一组 · 赌局 G1（共 5 题测 CE1）",hi:24000,hiPct:"+20%",lo:18000,loPct:"−10%",ev:"期望 ¥21,000（+5%）· σ = 15%"};
-  if(qi<=8)return {label:"第二组 · 赌局 G2（共 4 题测 CE2）",hi:28000,hiPct:"+40%",lo:16000,loPct:"−20%",ev:"期望 ¥22,000（+10%）· σ = 30%"};
-  return {label:"第 10 题 · 一致性校验",hi:22000,hiPct:"+10%",lo:18000,loPct:"−10%",ev:"期望 ¥20,000（+0%），与稳拿金额期望相同"};
+  if(qi<=4)return {label:"第一组",hi:24000,hiPct:"+20%",lo:18000,loPct:"−10%",ev:"期望 ¥21,000 · σ 15%"};
+  if(qi<=8)return {label:"第二组",hi:28000,hiPct:"+40%",lo:16000,loPct:"−20%",ev:"期望 ¥22,000 · σ 30%"};
+  return {label:"校验题",hi:22000,hiPct:"+10%",lo:18000,loPct:"−10%",ev:"期望 ¥20,000"};
 }
 /* 答题内切题时锚定题目区：不回页面顶部。
    题目区顶部还在视口内（桌面端常见）→ 什么都不做，滚动位置原样保留，新题原地出现；
@@ -3901,17 +3833,17 @@ function renderUcQuiz(area){
   for(var i=0;i<10;i++)dots+='<span class="uc-dot'+(i<uc.answers.length?" done":(i===qi?" now":""))+'"></span>';
   area.innerHTML='<div class="uc-progress" aria-hidden="true">'+dots+'</div>'
     +'<div class="uc-qhead"><h3 style="margin:0;font-size:17px">第 '+(qi+1)+' / 10 题 · '+esc(g.label)+'</h3><span class="company">本金 ¥20,000 · 持有 1 年</span></div>'
-    +'<p style="margin:0">1 年后，你选哪一个？只能选一个，没有「不知道」。</p>'
+    +'<p style="margin:0">1 年后选哪个？</p>'
     +'<div class="uc-versus">'
-    +'<button class="uc-choice" type="button" id="ucPickSure"><p class="uc-choice-tag">左 · 稳拿（确定）</p><p class="uc-big">稳拿 '+fmtMoney(sure)+'</p><p class="uc-sub">100% 确定，1 年后就拿这么多，不多也不少。'+(sure>=20000?("比本金多 "+fmtMoney(sure-20000)):("比本金少 "+fmtMoney(20000-sure)))+'</p></button>'
+    +'<button class="uc-choice" type="button" id="ucPickSure"><p class="uc-choice-tag">左 · 稳拿（确定）</p><p class="uc-big">稳拿 '+fmtMoney(sure)+'</p><p class="uc-sub">100% 确定。'+(sure>=20000?("比本金多 "+fmtMoney(sure-20000)):("比本金少 "+fmtMoney(20000-sure)))+'</p></button>'
     +'<button class="uc-choice" type="button" id="ucPickGamble"><p class="uc-choice-tag">右 · 赌局（50% / 50%）</p>'
     +'<span class="uc-gamble-row"><span>50% 概率拿</span><b>'+fmtMoney(g.hi)+'（'+g.hiPct+'）</b></span>'
     +'<span class="uc-gamble-row"><span>50% 概率拿</span><b>'+fmtMoney(g.lo)+'（'+g.loPct+'）</b></span>'
     +'<p class="uc-sub">'+esc(g.ev)+'</p></button>'
     +'</div>'
     +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">'
-    +(qi>0?'<button class="btn ghost" type="button" id="ucBack">← 返回上一题（改后重算后续）</button>':"")
-    +'<button class="btn ghost" type="button" id="ucQuit">退出测评</button></div>';
+    +(qi>0?'<button class="btn ghost" type="button" id="ucBack">← 上一题</button>':"")
+    +'<button class="btn ghost" type="button" id="ucQuit">退出</button></div>';
   $("ucPickSure").addEventListener("click",function(){ucAnswer("sure");});
   $("ucPickGamble").addEventListener("click",function(){ucAnswer("gamble");});
   var bk=$("ucBack");if(bk)bk.addEventListener("click",function(){
@@ -3938,13 +3870,12 @@ function renderUcWarn(area){
   area=area||$("ucArea");
   var res=uc.result;
   area.innerHTML='<div class="uc-warn"><h3 style="margin:0 0 6px">两次回答不一致</h3>'
-    +'<p style="margin:0 0 6px">前 9 题算出你的风险厌恶系数为正（A1 = '+fmtA(res.A1)+'，A2 = '+fmtA(res.A2)+'），按这个 A，第 10 题里那个期望与本金持平的赌局效用为负，理应选稳拿 ¥20,000；但你刚刚选了赌局。可能是手滑，也可能是你在这道题上的真实取舍不同。</p>'
-    +'<p style="margin:0">请重做第 10 题，或重做一组题目。若重做后仍选赌局，结果会如实把 A 标为「区间存疑」，同时展示 A1、A2，不会替你改答案。</p></div>'
+    +'<p style="margin:0">前 9 题算出 A 为正（A1 = '+fmtA(res.A1)+'，A2 = '+fmtA(res.A2)+'），这一题按理应选稳拿，你选了赌局。重做，或按此出结果（标为存疑）。</p></div>'
     +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
-    +'<button class="btn" type="button" id="ucRedo10">重做第 10 题</button>'
-    +'<button class="btn ghost" type="button" id="ucRedoG2">重做第二组（第 6–9 题）</button>'
+    +'<button class="btn" type="button" id="ucRedo10">重做这一题</button>'
+    +'<button class="btn ghost" type="button" id="ucRedoG2">重做第二组</button>'
     +'<button class="btn ghost" type="button" id="ucRedoAll">全部重做</button>'
-    +'<button class="btn ghost" type="button" id="ucForceResult">就按这个答案出结果（标为存疑）</button></div>';
+    +'<button class="btn ghost" type="button" id="ucForceResult">就按这个答案</button></div>';
   $("ucRedo10").addEventListener("click",function(){uc.qIndex=9;uc.answers=uc.answers.slice(0,9);uc.mode="quiz";renderUc();});
   $("ucRedoG2").addEventListener("click",function(){uc.qIndex=5;uc.answers=uc.answers.slice(0,5);uc.q10Attempts=0;uc.mode="quiz";renderUc();});
   $("ucRedoAll").addEventListener("click",ucStartQuiz);
@@ -4011,33 +3942,25 @@ function renderUcResult(area,res){
   var Aeff=res.consistent?res.A:res.aAvg;
   var Ug1=0.05-0.5*Aeff*0.0225, Ug2=0.10-0.5*Aeff*0.09;
   var headA=res.consistent?("A = "+fmtA(res.A)):("A 在 "+fmtA(Math.min(res.A1,res.A2))+" – "+fmtA(Math.max(res.A1,res.A2))+" 之间");
-  var html='<div class="panel" style="margin-top:0"><h3>测评结果'+(uc.doubtful?' · <span style="color:var(--red)">区间存疑</span>':"")+'</h3>'
+  var html='<div class="panel" style="margin-top:0">'
+    +'<div class="result-head"><b>'+esc(headA)+'</b><span>'+esc(ucRiskLabel(res.consistent?res.A:null))+(uc.doubtful?' · 区间存疑':"")+'</span></div>'
     +'<div class="uc-stats">'
-    +'<div><div class="k">CE1（对 G1 的确定性等价）</div><div class="v">'+fmtMoney(res.ce1)+'</div><div class="company">区间 '+fmtMoney(res.ce1Lo)+' – '+fmtMoney(res.ce1Hi)+'（宽 ¥62.5）· 收益率 '+(res.r1>=0?"+":"")+ (res.r1*100).toFixed(2)+'%</div></div>'
-    +'<div><div class="k">CE2（对 G2 的确定性等价）</div><div class="v">'+fmtMoney(res.ce2)+'</div><div class="company">区间 '+fmtMoney(res.ce2Lo)+' – '+fmtMoney(res.ce2Hi)+'（宽 ¥250）· 收益率 '+(res.r2>=0?"+":"")+(res.r2*100).toFixed(2)+'%</div></div>'
-    +'<div><div class="k">A1（由 G1 反推）</div><div class="v">'+fmtA(res.A1)+'</div><div class="company">区间 '+fmtA(res.A1lo)+' – '+fmtA(res.A1hi)+'</div></div>'
-    +'<div><div class="k">A2（由 G2 反推）</div><div class="v">'+fmtA(res.A2)+'</div><div class="company">区间 '+fmtA(res.A2lo)+' – '+fmtA(res.A2hi)+'</div></div>'
-    +'<div><div class="k">综合风险厌恶系数</div><div class="v small">'+esc(headA)+'</div><div class="company">'+esc(ucRiskLabel(res.consistent?res.A:null))+'</div></div>'
+    +'<div><div class="k">CE1</div><div class="v">'+fmtMoney(res.ce1)+'</div><div class="company">'+fmtMoney(res.ce1Lo)+' – '+fmtMoney(res.ce1Hi)+'</div></div>'
+    +'<div><div class="k">CE2</div><div class="v">'+fmtMoney(res.ce2)+'</div><div class="company">'+fmtMoney(res.ce2Lo)+' – '+fmtMoney(res.ce2Hi)+'</div></div>'
+    +'<div><div class="k">A1 / A2</div><div class="v">'+fmtA(res.A1)+' / '+fmtA(res.A2)+'</div><div class="company">|A1 − A2| = '+fmtA(res.diff)+'</div></div>'
     +'</div>';
-  if(res.consistent){
-    html+='<p style="margin:0 0 6px">|A1 − A2| = '+fmtA(res.diff)+' ≤ 1.0，交叉验证通过，取平均 <b>A = '+fmtA(res.A)+'</b>，A 的区间为 '+fmtA(Math.min(res.A1,res.A2))+' – '+fmtA(Math.max(res.A1,res.A2))+'。</p>';
-  }else{
-    html+='<p style="margin:0 0 6px"><b>两次测得的风险态度不太一致</b>：|A1 − A2| = '+fmtA(res.diff)+' &gt; 1.0，不强行合并成一个数——<b>A 在 '+fmtA(Math.min(res.A1,res.A2))+' – '+fmtA(Math.max(res.A1,res.A2))+' 之间</b>，下方曲线因此画成带状（两条边界）。基于这份结果的组合建议仅供参考。</p>';
-  }
-  if(uc.doubtful)html+='<p style="margin:0 0 6px"><b>区间存疑：</b>第 10 题的选择与前 9 题算出的 A &gt; 0 不一致（已按你的最终答案如实保留），A1、A2 如上同时展示，请谨慎使用这份结果，或重新测评。</p>';
-  if(Aeff<=0)html+='<p style="margin:0 0 6px"><b>关于 A ≤ 0：</b>你在这组题里表现为风险中性或风险偏好，无差异曲线向下倾斜。算最优组合时，最优解可能落在有效前沿的边界上（例如最高收益端点），而不是曲线与前沿相切的内点，本页不硬凑一个内点切点。</p>';
-  html+='<p class="company" style="margin:0">公式：U = E(r) − ½Aσ²；A1 = 2×(5% − CE1 收益率) / 0.0225；A2 = 2×(10% − CE2 收益率) / 0.09。这份 A 与曲线已保存到这台设备的浏览器本地，供后面算最优组合时调用（这里只存不用）。</p></div>';
-  html+='<div class="uc-chart-wrap"><h3 style="margin:0 0 4px;font-size:16.5px">你的无差异曲线族</h3>'
-    +'<p class="company" style="margin:0">按 E(r) = U + ½Aσ² 绘制：曲线越靠左上，效用越高；同一条曲线上，波动每增大一点，你要求更高的期望收益作补偿。</p>'
+  if(!res.consistent)html+='<p style="margin:0">两次测得不一致，A 按区间使用。</p>';
+  if(uc.doubtful)html+='<p style="margin:0">校验题与前 9 题不一致，结果存疑，建议重新测评。</p>';
+  if(Aeff<=0)html+='<p style="margin:0">A ≤ 0：最佳组合可能落在最高收益端点。</p>';
+  html+='<details class="more"><summary>口径</summary><div class="more-body"><p>U = E(r) − ½Aσ²；A1 = 2×(5% − CE1 收益率) / 0.0225，A2 = 2×(10% − CE2 收益率) / 0.09。CE 区间宽约 ¥62–250，A 误差约 ±0.14；只测均值-方差风险厌恶，假想情境，不构成投资建议。</p></div></details></div>';
+  html+='<div class="uc-chart-wrap"><h3 style="margin:0 0 4px;font-size:16px">无差异曲线</h3>'
     +'<div class="uc-legend">'
     +(res.consistent
-      ?'<span class="bl"><span class="sw" style="background:'+(cssVar("--accent")||"#2563eb")+'"></span>过 G1 点（U = '+Ug1.toFixed(4)+')</span><span class="bl"><span class="sw" style="background:#b98a1e"></span>过 G2 点（U = '+Ug2.toFixed(4)+')</span><span class="bl"><span class="sw" style="background:#0f766e"></span>U = 0</span>'
-      :'<span class="bl"><span class="sw" style="background:'+(cssVar("--accent")||"#2563eb")+'"></span>带状曲线：两条边界分别为 A1、A2 下过 G1 点的曲线</span><span class="bl"><span class="sw" style="background:#0f766e"></span>U = 0（按 A 均值）</span>')
+      ?'<span class="bl"><span class="sw" style="background:'+(cssVar("--accent")||"#2563eb")+'"></span>过 G1（U = '+Ug1.toFixed(4)+')</span><span class="bl"><span class="sw" style="background:#b98a1e"></span>过 G2（U = '+Ug2.toFixed(4)+')</span><span class="bl"><span class="sw" style="background:#0f766e"></span>U = 0</span>'
+      :'<span class="bl"><span class="sw" style="background:'+(cssVar("--accent")||"#2563eb")+'"></span>A1 / A2 两条边界</span><span class="bl"><span class="sw" style="background:#0f766e"></span>U = 0</span>')
     +'</div>'
-    +ucChartSvg(res)
-    +'<p class="legend" style="margin:6px 0 0">横轴 σ 0–40%，纵轴期望收益 −10% – +30%。G1（σ 15%，期望 +5%）与 G2（σ 30%，期望 +10%）两个赌局点已标在图上。</p></div>';
-  html+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn" type="button" id="ucAgain">重新测评</button><button class="btn ghost" type="button" id="ucToHome">回主页</button></div>';
-  html+='<p class="uc-note-small">说明：「准确」指 CE 测到约 ¥62–250 的区间、A 误差约 ±0.14，不是绝对精确的数，结果同时给 A 的区间；只测均值-方差下的风险厌恶，没测损失厌恶与概率加权；题目是假设性的钱，真实下单时态度可能不同；单期 1 年、不含费税；曲线只用于后续与有效前沿相切，不构成投资建议。</p>';
+    +ucChartSvg(res)+'</div>';
+  html+='<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px"><button class="mini-link" type="button" id="ucAgain">重新测评</button><button class="mini-link" type="button" id="ucToHome">回首页</button></div>';
   area.innerHTML=html;
   $("ucAgain").addEventListener("click",ucStartQuiz);
   $("ucToHome").addEventListener("click",function(){uc.mode="home";showView("managers");});
@@ -4086,7 +4009,7 @@ function efType(code){
 function renderEf(){
   var list=$("efSelectedList");if(!list)return;
   if(!ef.selected.length){
-    list.innerHTML='<p class="company" style="margin:4px 0">还没有选基金，用下方搜索添加 2–10 只你持有的基金。</p>';
+    list.innerHTML='<p class="company" style="margin:4px 0">未选基金</p>';
   }else{
     list.innerHTML=ef.selected.map(function(code){
       return '<div class="ef-selrow"><div class="ef-selmain"><div class="ef-selname">'+esc(efName(code))+'</div>'
@@ -4101,16 +4024,12 @@ function renderEf(){
     });
   }
   var cnt=$("efCount");
-  if(cnt)cnt.textContent="已选 "+ef.selected.length+" / "+EF_MAX+" 只"+(ef.selected.length<2?" · 至少选 2 只才能计算":"");
+  if(cnt)cnt.textContent="已选 "+ef.selected.length+" / "+EF_MAX+" 只"+(ef.selected.length<2?" · 至少 2 只":"");
   var calcBtn=$("efCalc");
   if(calcBtn){var canCalc=ef.selected.length>=2;calcBtn.disabled=!canCalc;calcBtn.style.opacity=canCalc?"":"0.5";}
   var res=$("efResult");
   if(res&&!ef.result&&ef.saved&&!res.innerHTML){
-    res.innerHTML='<div class="panel"><h3>已保存的上次计算结果</h3>'
-      +'<p style="margin:0 0 10px">保存时间：'+esc(String(ef.saved.savedAt||"").replace("T"," ").slice(0,16))+' · '+(ef.saved.funds?ef.saved.funds.length:0)+' 只基金参与计算 · 无风险利率 '+(ef.saved.riskFreeRate!==undefined?efPctPlain(ef.saved.riskFreeRate):"—")+'。这份结果已存好，供后面算最优组合时调用。</p>'
-      +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="efViewSaved">查看上次结果</button><button class="btn ghost" type="button" id="efClearSaved">清除保存</button></div></div>';
-    $("efViewSaved").addEventListener("click",function(){renderEfResult(ef.saved,true);});
-    $("efClearSaved").addEventListener("click",function(){try{window.localStorage.removeItem(EF_KEY);}catch(e){}ef.saved=null;ef.result=null;$("efResult").innerHTML="";preserveScroll(renderEf);});
+    renderEfResult(ef.saved,true,true);
   }
 }
 function renderEfSearch(){
@@ -4380,7 +4299,7 @@ function efCompute(){
         exclusions:exclusions
       };
       ef.result=result;efPersist(result);
-      ef.computing=false;status.textContent="计算完成，结果已保存。";
+      ef.computing=false;status.textContent="已保存";
       renderEfResult(result,false);
     }catch(err){
       ef.computing=false;status.textContent="";
@@ -4391,6 +4310,7 @@ function efCompute(){
 function efPersist(result){
   try{window.localStorage.setItem(EF_KEY,JSON.stringify(result));ef.saved=result;}catch(e){}
   window.EF_RESULT=result;
+  if(window.renderHomeStatus)window.renderHomeStatus();
 }
 /* ---------- 样本组合云（随机 Dirichlet 权重，仅作可行集示意） ---------- */
 function efMakeCloud(res){
@@ -4470,9 +4390,9 @@ function efShowPoint(res,kind,idx){
   ef._shownKey=key;
   var pt,label;
   if(kind==="gmv"){pt=res.gmv;label="最小方差组合";ef.pointSel=-1;}
-  else{pt=res.frontier[idx];label="前沿组合（目标收益档 "+(idx+1)+" / "+res.frontier.length+"）";ef.pointSel=idx;}
+  else{pt=res.frontier[idx];label="前沿组合 "+(idx+1)+" / "+res.frontier.length;ef.pointSel=idx;}
   box.innerHTML='<h3 style="margin:0 0 4px;font-size:16px">'+label+'</h3>'
-    +'<p style="margin:0 0 8px">E(r) = <b>'+efPct(pt.ret)+'</b> · σ = <b>'+efPctPlain(pt.sigma)+'</b> · 权重如下（只做多、和为 100%，小于 0.05% 的不列）：</p>'
+    +'<p style="margin:0 0 8px">E(r) <b>'+efPct(pt.ret)+'</b> · σ <b>'+efPctPlain(pt.sigma)+'</b></p>'
     +efWeightsHtml(res,pt);
   /* 只更新圆点高亮，不重绘整图（避免悬停时反复重建元素） */
   var svgBox=$("efChartBox");
@@ -4585,10 +4505,10 @@ function efFrontierNoteHtml(res){
   }else{
     p3+='<p>入选的每只基金都至少在一个前沿点权重非零，没有全程为 0 的基金。</p>';
   }
-  return '<div class="ef-note"><h3>这条前沿怎么读（按本次实算）</h3>'+p1+p2+p3+'</div>';
+  return '<details class="more"><summary>怎么读这条前沿</summary><div class="more-body">'+p1+p2+p3+'</div></details>';
 }
 /* ---------- 结果渲染 ---------- */
-function renderEfResult(res,isSavedView){
+function renderEfResult(res,isSavedView,noAnchor){
   var box=$("efResult");if(!box)return;
   ef.result=res;ef.pointSel=-2;ef._shownKey=null;
   ef._cloud=efMakeCloud(res);
@@ -4621,42 +4541,32 @@ function renderEfResult(res,isSavedView){
       +res.covariance[i].map(function(v){return '<td class="num">'+(v*10000).toFixed(2)+'</td>';}).join("")+'</tr>';
   }).join("");
   box.innerHTML=exclHtml
-    +'<div class="panel" style="margin-top:0"><h3>计算口径与结果概览'+(isSavedView?"（上次保存）":"")+'</h3>'
-    +(isShrink
-      ? '<p style="margin:0 0 6px">数据区间：<b>'+esc(res.range.from)+' – '+esc(res.range.to)+'</b>（各基金共同周）。口径：σ 与协方差仍用近 1 年共同周样本——近 1 年累计净值，每周取最后一个净值日，按共同周对齐（QDII 净值日期滞后时以共同可得周为准），共 <b>'+res.range.points+' 个共同周点、'+res.range.returns+' 个周收益样本</b>，年化波动与协方差由周收益样本协方差 × 52 得到；<b>求解用期望收益 E(r) 改为多窗口收缩估计</b>：每只基金分别用近 1 年、近 2 年、近 3 年窗口算周收益均值 × 52，再对可得窗口取平均（历史不足的窗口跳过，下表注明每只用了几个窗口），单年涨幅被更长窗口拉回，不再直接当长期期望。无风险利率 rf = <b>'+efPctPlain(res.riskFreeRate)+'</b>（随结果保存，供算最优组合时使用）。</p>'
-      : '<p style="margin:0 0 6px">数据区间：<b>'+esc(res.range.from)+' – '+esc(res.range.to)+'</b>（各基金共同周）。口径（<b>旧口径</b>，这份结果由早期版本保存）：近 1 年累计净值，每周取最后一个净值日，按共同周对齐（QDII 净值日期滞后时以共同可得周为准），共 <b>'+res.range.points+' 个共同周点、'+res.range.returns+' 个周收益样本</b>；年化期望收益 = 近 1 年周均值 × 52，年化波动与协方差由周收益样本协方差 × 52 得到。重新计算一次即可换成多窗口收缩 μ 的新口径（仍按原键保存）。无风险利率 rf = <b>'+efPctPlain(res.riskFreeRate)+'</b>（随结果保存，供算最优组合时使用）。</p>')
-    +'<div class="uc-stats">'
-    +'<div><div class="k">最小方差组合 E(r)</div><div class="v">'+efPct(res.gmv.ret)+'</div></div>'
-    +'<div><div class="k">最小方差组合 σ</div><div class="v">'+efPctPlain(res.gmv.sigma)+'</div></div>'
-    +'<div><div class="k">参与计算基金</div><div class="v">'+res.funds.length+' 只</div></div>'
-    +'<div><div class="k">前沿点数</div><div class="v">'+res.frontier.length+' 个</div><div class="company">GMV 起，至最高期望收益，逐点最小方差求解</div></div>'
-    +'</div>'
-    +'<p class="company" style="margin:0">结果已保存到这台设备的浏览器本地（'+esc(String(res.savedAt||"").replace("T"," ").slice(0,16))+'），供后面算最优组合时调用，这里只存不用。改选基金或改无风险利率后重新计算会覆盖保存。</p></div>'
-    +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px"><button class="btn" type="button" id="efToOptimal">结合我的效用曲线，求最优组合 →</button><span class="company">接着去「算出适合你的组合配比」：用测评保存的 A 与这条前沿的 μ、协方差加密重解，找效用最大的组合。</span></div>'
-    +'<div class="uc-chart-wrap"><h3 style="margin:0 0 4px;font-size:16.5px">有效前沿</h3>'
-    +'<p class="company" style="margin:0">淡色点云为随机权重抽样的可行集组合（示意）；蓝色曲线为逐点最小方差求解出的有效前沿（上沿）；金色点为单只基金；绿色菱形为最小方差组合。点前沿上的圆点可查看该组合的权重。</p>'
+    +'<div class="panel" style="margin-top:0">'
+    +'<div class="result-head"><b>最小方差 '+efPct(res.gmv.ret)+'</b><span>σ '+efPctPlain(res.gmv.sigma)+' · '+res.funds.length+' 只基金 · '+esc(res.range.from)+' – '+esc(res.range.to)+'</span></div>'
+    +efWeightsHtml(res,res.gmv)
+    +'<details class="more"><summary>口径</summary><div class="more-body"><p>'
+    +(isShrink?'σ 与协方差：近 1 年共同周（'+res.range.points+' 个周点）；E(r)：近 1 / 2 / 3 年窗口收缩估计。':'旧口径：E(r) 为近 1 年周均值年化，重新计算可换收缩 μ。')
+    +' rf = '+efPctPlain(res.riskFreeRate)+'。保存于 '+esc(String(res.savedAt||"").replace("T"," ").slice(0,16))+'。历史不代表未来，不构成投资建议。</p></div></details>'
+    +'<div style="margin-top:12px"><button class="btn" type="button" id="efToOptimal">查看最佳组合 →</button></div></div>'
+    +'<div class="uc-chart-wrap"><h3 style="margin:0 0 4px;font-size:16px">有效前沿</h3>'
     +'<div class="uc-legend"><span class="bl"><span class="sw" style="background:'+(cssVar("--accent")||"#2563eb")+'"></span>有效前沿</span><span class="bl"><span class="sw" style="background:#b98a1e"></span>单只基金</span><span class="bl"><span class="sw" style="background:#0f766e"></span>最小方差组合</span></div>'
     +'<div id="efChartBox">'+efChartSvg(res,ef._cloud)+'</div>'
     +'<div id="efPointDetail" style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"></div>'
     +'</div>'
     +efFrontierNoteHtml(res)
     +(isShrink
-      ? '<div class="panel"><h3>各基金年化期望收益与波动（μ 为多窗口收缩估计）</h3>'
+      ? '<div class="panel"><h3>各基金 μ 与 σ</h3>'
         +'<div class="tablebox" style="box-shadow:none"><div class="table-scroll"><table><thead><tr><th>基金</th><th class="num">原始近 1 年 μ</th><th class="num">收缩 μ（求解用）</th><th class="num">σ</th><th class="num">收缩 μ 使用窗口</th><th class="num">共同周点</th></tr></thead><tbody>'+fundRows+'</tbody></table></div></div>'
-        +'<p class="legend">「原始近 1 年 μ」是旧口径（共同周样本的周均值 × 52），保留供对照；「收缩 μ」是近 1 / 2 / 3 年三个窗口各自年化后、对可得窗口取的平均，前沿与最优组合求解实际用的是它。σ 仍由近 1 年共同周样本实算。</p>'
-      : '<div class="panel"><h3>各基金年化期望收益与波动（近 1 年周收益实算 · 旧口径）</h3>'
+        +'<p class="legend">求解用收缩 μ；σ 为近 1 年共同周实算。</p>'
+      : '<div class="panel"><h3>各基金 μ 与 σ（旧口径）</h3>'
         +'<div class="tablebox" style="box-shadow:none"><div class="table-scroll"><table><thead><tr><th>基金</th><th class="num">E(r)</th><th class="num">σ</th><th class="num">共同周点</th></tr></thead><tbody>'+fundRows+'</tbody></table></div></div>')
     +'<h3 style="margin-top:18px">年化协方差矩阵</h3>'
     +'<div class="tablebox" style="box-shadow:none"><div class="table-scroll"><table><thead>'+covHead+'</thead><tbody>'+covRows+'</tbody></table></div></div>'
-    +'<p class="legend">单位 %²（百分数的平方）：对角线为方差，如 100.00 约对应 σ = 10%。原始小数矩阵已随结果一并保存。</p></div>'
-    +(isShrink
-      ? '<p class="uc-note-small">说明：期望收益已改用多窗口收缩估计（近 1 / 2 / 3 年窗口平均），单年极端涨幅会被更长窗口拉回；但收缩 μ 仍是历史样本的估计，QDII 与高波动基金的数值仍可能高于其长期可持续水平，前沿右端仍会偏陡。σ 与协方差仍是近 1 年共同周样本口径。历史净值不代表未来表现，本页不构成投资建议。</p>'
-      : '<p class="uc-note-small">说明：这份保存结果是旧口径——期望收益用近 1 年周收益的算术平均年化，QDII 与高波动基金的这一数值会明显高于其长期可持续水平，前沿右端因此陡峭——这是样本口径的真实结果，不是预测。重新计算一次即可换成多窗口收缩 μ。历史净值不代表未来表现，本页不构成投资建议。</p>');
+    +'<p class="legend">单位 %²，对角线为方差。</p></div>'
   efBindChart(res);
   efShowPoint(res,"gmv",-1);
   var tob=$("efToOptimal");if(tob)tob.addEventListener("click",function(){opOpen();});
-  /* 结果已在视口里就不动；不在才把结果区锚到导航下方，不回页面顶部 */
-  anchorUnderNav(box);
+  if(!noAnchor)anchorUnderNav(box);
 }
 /* ---------- 接线 ---------- */
 $("efCalc").addEventListener("click",efMineGateRun);
@@ -4762,14 +4672,8 @@ function opRealityHtml(res,pt){
   var f=res.funds[wi];if(!f)return "";
   var d=getDetail(f.code);
   var dd=(d&&d.maxDrawdown!==null&&d.maxDrawdown!==undefined&&isFinite(d.maxDrawdown))?d.maxDrawdown:null;
-  var ddHtml=dd!==null
-    ? '它自己在全部净值历史上的最大回撤是 <b>−'+fmtNum(dd,1)+'%</b>（平台按净值历史实算）。'
-    : '它的历史最大回撤数据暂未载入，这一项先缺着，不估算。';
-  return '<div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 0">'
-    +'<h4 style="margin:0 0 6px;font-size:15px">现实校验 · 拿真实回撤对照这个 A</h4>'
-    +'<p style="margin:0 0 6px">这个最优组合的年化波动 σ = <b>'+efPctPlain(pt.sigma)+'</b>。组合里权重最大的是 <b>'+esc(f.name)+'（'+esc(f.code)+'）</b>，占 <b>'+(wmax*100).toFixed(1)+'%</b>；'+ddHtml+'组合的实际回撤不会等于单只基金的回撤（其余持仓会缓冲或放大），但量级可以参照。</p>'
-    +'<p style="margin:0 0 8px">若这个量级的回撤你接受不了，说明你的真实 A 高于测得值——可以在上方校准区把 A 调高即时重算，或回效用曲线测评重测。</p>'
-    +'<button class="btn ghost small" type="button" data-opretest="1">重新测我的风险承受力 →</button></div>';
+  var ddTxt=dd!==null?('，其历史最大回撤 −'+fmtNum(dd,1)+'%'):'';
+  return '<p style="margin:10px 0 0" class="company">权重最大：'+esc(f.name)+' '+(wmax*100).toFixed(1)+'%'+ddTxt+'。回撤接受不了就调高 A，或 <button class="mini-link" type="button" data-opretest="1">重新测评</button></p>';
 }
 function opU(v){return (v===null||v===undefined||!isFinite(v))?"—":Number(v).toFixed(4);}
 /* ---------- 相切图：前沿 + 无差异曲线族 + 最优点 ---------- */
@@ -4874,19 +4778,16 @@ function opBoundaryNoteHtml(res,A,best,dense){
     +'</tbody></table></div></div>';
   var starHtml="";
   if(star){
-    starHtml='<p style="margin:0 0 8px"><b>临界 A* = '+fmtA(star.val)+'：</b>在其余全部'+(dense&&dense.ok?"加密点":"前沿点")+'中，最先能追平端点的是第 '+(star.idx+1)+' 个点（E(r) = '+efPct(star.pt.ret)+'，σ = '+efPctPlain(star.pt.sigma)+'，构成：'+efNoteWeightText(res,star.pt.weights)+'）。令它的 U 与端点 U 相等，A* = 2 ×（'+fmtNum(pt.ret,4)+' − '+fmtNum(star.pt.ret,4)+'）/（'+fmtNum(pt.sigma,4)+'² − '+fmtNum(star.pt.sigma,4)+'²）= '+fmtA(star.val)+'。<b>你的 A = '+fmtA(A)+' 小于 A* = '+fmtA(star.val)+'，所以最优点停在端点；A 大于 A* 时，最优点会离开端点、向低波动端移动。</b></p>';
+    starHtml='<p style="margin:0 0 8px"><b>临界 A* = '+fmtA(star.val)+'</b>：A 大于它，最优点离开端点向低波动端移动（追平点为第 '+(star.idx+1)+' 个点，'+efNoteWeightText(res,star.pt.weights)+'）。</p>';
   }
   var basisNote=opMuBasis(res)==="shrink"
-    ? '<p style="margin:0"><b>口径提醒：</b>这里的 E(r) 是多窗口收缩估计（近 1 / 2 / 3 年窗口周收益年化后取平均），单年涨幅已被更长窗口拉回，但仍是历史样本估计，QDII 与高波动基金的数值仍可能高于长期可持续水平。100% 单只是模型在这套口径与你当前 A 下的输出，<b>不是分散化投资建议</b>。</p>'
-    : '<p style="margin:0"><b>口径提醒：</b>这份前沿是旧口径保存的，这里的 E(r) 是近 1 年周收益算术均值年化（周均值 × 52），QDII 与高波动基金的这一数值会显著高于长期可持续水平；回有效前沿页重新计算一次即可换成多窗口收缩 μ。100% 单只是模型在这套样本口径与你当前 A 下的输出，<b>不是分散化投资建议</b>。</p>';
-  return '<div style="background:var(--gold-bg);border:1px solid var(--warn-line);border-radius:12px;padding:14px 16px;margin:0 0 10px">'
-    +'<h4 style="margin:0 0 6px;font-size:15px">为什么最优点是这只基金 100%？——这是边界解</h4>'
-    +'<p style="margin:0 0 8px">本次最优点是'+ptWord+'中的<b>第 '+(best.idx+1)+' 个点，也就是最高收益端点</b>。按前沿的构造，最高收益端点就是单只基金 100%：构成它的 '+esc(fund.name)+'（'+esc(fund.code)+'）正是有效前沿结果里「各基金年化期望收益与波动」表中 <b>E(r) 最高的那只</b>（E(r) = '+efPct(fund.mu)+'，σ = '+efPctPlain(fund.sigma)+'），端点按构造就是它单只 100%。'+(dense&&dense.ok?('最优组合已用 '+dense.steps+' 步目标收益把前沿加密重解过，端点附近不再稀疏，最优点仍然落在端点上——这不是离散点太粗顶出来的，而是这个 A 下效用一路向高收益端递增。'):('最优组合在这 '+n+' 个点中按 U = E(r) − ½Aσ² 取最大，没有单只权重上限，所以最优点可以直接落在端点上。'))+'</p>'
-    +'<p style="margin:0 0 6px"><b>数字核对</b>（同一 A = '+fmtA(A)+' 下实算，可以自己按 U = E(r) − ½Aσ² 验算）：端点靠 E(r) 的领先胜出——它的波动惩罚 ½Aσ² 更大，但 E(r) 高出次优点与 GMV 的幅度更大，扣完惩罚后 U 仍最高。</p>'
-    +tbl
-    +starHtml
-    +basisNote
-    +'</div>';
+    ? '<p style="margin:0">E(r) 为多窗口收缩估计，仍是历史样本估计。</p>'
+    : '<p style="margin:0">旧口径 E(r)（近 1 年年化），重新计算边界可换收缩 μ。</p>';
+  return '<p style="margin:0 0 4px"><b>边界解：单只 100%</b>（E(r) 最高的那只），不是分散化建议。</p>'
+    +'<details class="more"><summary>为什么</summary><div class="more-body">'
+    +'<p>最优点是'+ptWord+'中第 '+(best.idx+1)+' 个点（最高收益端点），构成它的 '+esc(fund.name)+'（'+esc(fund.code)+'）E(r) = '+efPct(fund.mu)+'、σ = '+efPctPlain(fund.sigma)+' 为全组最高。</p>'
+    +tbl+starHtml+basisNote
+    +'</div></details>';
 }
 /* ---------- 单个 A 的结果卡（最优点取自加密重解） ---------- */
 function opCaseHtml(res,A,caseLabel,dense,manualFlag){
@@ -4894,29 +4795,17 @@ function opCaseHtml(res,A,caseLabel,dense,manualFlag){
   var pt=best.pt,n=dense.frontier.length;
   var isGMV=best.idx===0, isEnd=(n>1&&best.idx===n-1);
   var notes=[];
-  if(A<=0)notes.push('<b>边界解：</b>你的 A ≤ 0（风险中性 / 风险偏好），效用不随波动下降，最优点落在前沿的最高收益端点上——<b>按你的答案，最优解在边界上</b>，不是曲线与前沿相切的内点。');
-  if(isGMV&&A>0)notes.push('<b>角点解：</b>最优点落在最小方差组合（GMV）上——这是<b>风险厌恶极强时的角点解</b>：按这个 A，任何一点额外的波动都不值得用收益来换，于是停在前沿风险最低的那一端。');
-  if(isEnd&&A>0)notes.push('<b>边界解：</b>最优点落在前沿的最高收益端点上：按这个 A，在加密求解的点中，收益的吸引力一直压过波动的代价，效用最高的点就是收益最高的那一端。');
-  if(!isGMV&&!isEnd&&A>0)notes.push('最优点是前沿的内点：经过该点的那条无差异曲线与有效前沿在此相切（在加密求解的点中，该点效用最高）。');
-  var posHtml=dense.ok
-    ? '<div><div class="k">加密求解定位</div><div class="v small">第 '+(best.idx+1)+' / '+n+' 个加密点</div><div class="company">在 '+dense.steps+' 步加密求解中找到；图上曲线仍是已保存的有效前沿</div></div>'
-    : '<div><div class="k">所在前沿点</div><div class="v small">第 '+(best.idx+1)+' / '+n+' 个点</div><div class="company">加密重解不可用（保存结果缺协方差），退回保存的前沿点取最优</div></div>';
+  if(A<=0)notes.push('A ≤ 0，最优点在最高收益端点。');
+  if(isGMV&&A>0)notes.push('角点解：停在最小方差组合。');
+  if(isEnd&&A>0)notes.push('边界解：停在最高收益端点。');
   var html='<div class="panel op-case" style="margin-top:0"><h3 style="margin-top:0">'+esc(caseLabel)+'</h3>'
-    +'<p class="company" style="margin:0 0 10px">当前使用：<b>'+(manualFlag?("手动 A = "+fmtA(A)+"（只影响本次计算，不覆盖测评保存的测得 A）"):("测得 A = "+fmtA(A)+"（效用曲线测评保存）"))+'</b></p>'
-    +'<div class="uc-stats" style="margin-top:0">'
-    +'<div><div class="k">组合期望收益 E(r)</div><div class="v">'+efPct(pt.ret)+'</div></div>'
-    +'<div><div class="k">组合波动 σ</div><div class="v">'+efPctPlain(pt.sigma)+'</div></div>'
-    +'<div><div class="k">效用 U = E(r) − ½Aσ²</div><div class="v">'+opU(best.U)+'</div><div class="company">A = '+fmtA(A)+'</div></div>'
-    +posHtml
-    +'</div>'
-    +notes.map(function(t){return '<p style="margin:0 0 6px">'+t+'</p>';}).join("")
+    +'<div class="op-weights">'+efWeightsHtml(res,pt)+'</div>'
+    +'<div class="result-head"><b>E(r) '+efPct(pt.ret)+'</b><span>σ '+efPctPlain(pt.sigma)+' · U '+opU(best.U)+' · A '+fmtA(A)+(manualFlag?'（手动）':'')+'</span></div>'
+    +notes.map(function(t){return '<p style="margin:0">'+t+'</p>';}).join("")
     +opBoundaryNoteHtml(res,A,best,dense)
-    +'<h4 style="margin:12px 0 4px;font-size:15px">组合构成（该加密点的基金权重）</h4>'
-    +efWeightsHtml(res,pt)
     +opRealityHtml(res,pt)
-    +'<div class="uc-chart-wrap"><h3 style="margin:0 0 4px;font-size:16px">有效前沿 × 你的无差异曲线（A = '+fmtA(A)+'）</h3>'
-    +'<p class="company" style="margin:0">黑线为已保存的有效前沿（圆点为保存的前沿点），彩色粗线是恰好经过最优点的那条无差异曲线，灰色虚线是同一 A 下效用更高 / 更低的另两条曲线；红点为加密求解得到的最优点（可能落在两个保存点之间），绿色菱形为最小方差组合，金色点为单只基金。</p>'
-    +'<div class="uc-legend"><span class="bl"><span class="sw" style="background:'+(cssVar("--accent")||"#2563eb")+'"></span>过最优点的无差异曲线（U = '+opU(best.U)+'）</span><span class="bl"><span class="sw" style="background:#14202b"></span>有效前沿</span><span class="bl"><span class="sw" style="background:#c0392b"></span>最优点</span></div>'
+    +'<div class="uc-chart-wrap"><h3 style="margin:0 0 4px;font-size:16px">前沿 × 无差异曲线</h3>'
+    +'<div class="uc-legend"><span class="bl"><span class="sw" style="background:'+(cssVar("--accent")||"#2563eb")+'"></span>无差异曲线</span><span class="bl"><span class="sw" style="background:#14202b"></span>有效前沿</span><span class="bl"><span class="sw" style="background:#c0392b"></span>最优点</span></div>'
     +opChartSvg(res,A,best)
     +'</div></div>';
   return html;
@@ -4927,14 +4816,12 @@ function renderOp(){
   var u=opReadUc(), f=opReadEf();
   var prompts="";
   if(!u){
-    prompts+='<div class="uc-warn"><h3 style="margin:0 0 6px">还没测过你的效用曲线</h3>'
-      +'<p style="margin:0 0 10px">算最优组合需要先测得风险厌恶系数 A，本机浏览器里还没有这份测评结果，我不会替你假装一个 A。先去做完 10 道题，A 会自动保存，再回来求最优组合。</p>'
-      +'<button class="btn" type="button" id="opGoUc">先去测测你能承受多大风险 →</button></div>';
+    prompts+='<div class="uc-warn"><h3 style="margin:0 0 8px">还没做风险测评</h3>'
+      +'<button class="btn" type="button" id="opGoUc">开始测评</button></div>';
   }
   if(!f){
-    prompts+='<div class="uc-warn"><h3 style="margin:0 0 6px">还没有保存的有效前沿</h3>'
-      +'<p style="margin:0 0 10px">最优组合要在已算出的有效前沿上找最优点，本机浏览器里还没有保存的前沿结果。先去选一组基金算一次前沿，结果会自动保存，再回来相切。</p>'
-      +'<button class="btn" type="button" id="opGoEf">先去选基计算有效前沿 →</button></div>';
+    prompts+='<div class="uc-warn"><h3 style="margin:0 0 8px">还没算组合边界</h3>'
+      +'<button class="btn" type="button" id="opGoEf">选基金计算</button></div>';
   }
   if(prompts){
     area.innerHTML=prompts;
@@ -4946,37 +4833,28 @@ function renderOp(){
   var dense=opDenseFrontier(f);
   opCtx={f:f,u:u,dense:dense};
   var fundList=f.funds.map(function(x){return esc(x.name)+"（"+esc(x.code)+"）";}).join("、");
-  var basisLine=opMuBasis(f)==="shrink"
-    ? '<p style="margin:0 0 6px"><b>μ 口径：多窗口收缩估计</b>——这条前沿的 E(r) 是近 1 / 2 / 3 年窗口周收益年化后取平均（每只基金用了几个窗口见有效前沿结果表），σ 与协方差仍为近 1 年共同周样本口径。本页加密重解用的就是这套 μ。</p>'
-    : '<p style="margin:0 0 6px"><b>μ 口径：旧口径</b>——这条前沿是早期版本保存的，E(r) 只用近 1 年周收益均值年化，单年涨幅会直接被当成长期期望。本页照常按它加密求解并展示；想换成多窗口收缩 μ，回有效前沿页重新计算一次即可（仍按原键保存）。</p>';
-  var srcHtml='<div class="panel" style="margin-top:0"><h3>本次相切用的两份已保存结果</h3>'
-    +'<p style="margin:0 0 6px"><b>有效前沿（已保存）：</b>'+fundList+'，共 '+f.frontier.length+' 个前沿点；计算时无风险利率 rf = <b>'+efPctPlain(f.riskFreeRate)+'</b>；数据区间 '+(f.range?esc(f.range.from)+" – "+esc(f.range.to):"—")+'；保存于 '+esc(String(f.savedAt||"").replace("T"," ").slice(0,16))+'。若你后来改过选基意向，请先回有效前沿页重算再回来，避免拿旧前沿当新结果。</p>'
-    +basisLine
-    +'<p style="margin:0 0 6px"><b>效用曲线（测评保存）：</b>A1 = '+fmtA(u.A1)+'，A2 = '+fmtA(u.A2)
-    +(u.consistent&&u.A!==null&&u.A!==undefined?('，交叉验证一致，<b>A = '+fmtA(u.A)+'</b>'):('，两次测得不一致，<b>按区间处理</b>'))
-    +'；CE1 = '+fmtMoney(u.ce1)+'，CE2 = '+fmtMoney(u.ce2)+'；保存于 '+esc(String(u.savedAt||"").replace("T"," ").slice(0,16))+'。</p>'
-    +(dense.ok
-      ? '<p class="company" style="margin:0">求法：不用保存的 '+f.frontier.length+' 个离散点凑切点——本页用保存的协方差矩阵与各基金 μ、σ，以 <b>'+dense.steps+' 步</b>目标收益重跑与有效前沿页同一个约束最小方差求解（w ≥ 0、Σw = 1），在加密点中逐点算 U = E(r) − ½Aσ² 取最大，权重取该加密点的求解权重。图上画的仍是保存的那条前沿曲线，加密最优点标在图上。</p>'
-      : '<p class="company" style="margin:0">求法：这份保存结果缺协方差矩阵，无法加密重解，只能在已计算的 '+f.frontier.length+' 个前沿点中逐点算 U = E(r) − ½Aσ² 取最大。回有效前沿页重新计算一次即可启用加密求解。</p>')
-    +'<div style="margin-top:10px"><button class="btn ghost small" type="button" id="opRefresh">重新读取已保存的 A 与前沿</button></div></div>';
-  /* A 校准：默认填测得 A（区间时填区间中点），改动即按手动 A 加密重算 */
+  var srcHtml='<details class="more"><summary>数据与口径</summary><div class="more-body">'
+    +'<p>基金：'+fundList+'；rf = '+efPctPlain(f.riskFreeRate)+'；区间 '+(f.range?esc(f.range.from)+" – "+esc(f.range.to):"—")+'。</p>'
+    +'<p>A1 = '+fmtA(u.A1)+'，A2 = '+fmtA(u.A2)+(u.consistent&&u.A!==null&&u.A!==undefined?('，A = '+fmtA(u.A)):'，按区间处理')+'；CE1 = '+fmtMoney(u.ce1)+'，CE2 = '+fmtMoney(u.ce2)+'。</p>'
+    +'<p>'+(opMuBasis(f)==="shrink"?'μ 为多窗口收缩估计（近 1 / 2 / 3 年平均），σ 与协方差为近 1 年共同周。':'μ 为旧口径（近 1 年年化），重新计算边界可换收缩 μ。')
+    +(dense.ok?(' 最优点由 '+dense.steps+' 步加密重解取 U 最大。'):' 加密重解不可用，在保存的前沿点中取 U 最大。')
+    +' 模型输出，不构成投资建议。</p>'
+    +'<p><button class="mini-link" type="button" id="opRefresh">重新读取</button></p></div></details>';
   var defA=null;
   if(u.consistent&&u.A!==null&&u.A!==undefined&&isFinite(u.A))defA=u.A;
   else if(isFinite(u.A1)&&isFinite(u.A2))defA=(Math.min(u.A1,u.A2)+Math.max(u.A1,u.A2))/2;
   var curA=opCal.manualA!==null?opCal.manualA:defA;
   var calHtml="";
   if(defA!==null&&isFinite(defA)){
-    calHtml='<div class="panel"><h3 style="margin-top:0">A 校准 · 手动调整</h3>'
-      +'<p style="margin:0 0 10px">A 是假想题测出来的，决定切点落在哪里。输入框默认填测得的 A；拖动滑杆或直接填任意正数，下方立即按新 A 在加密前沿上重算最优组合。手动值<b>只影响本次计算，不会覆盖</b>测评保存的测得 A。</p>'
+    calHtml='<div class="panel"><h3 style="margin-top:0">调整 A</h3>'
       +'<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">'
       +'<input type="range" id="opASlider" min="0" max="30" step="0.05" value="'+curA+'" aria-label="手动调整 A（滑杆）" style="flex:1;min-width:170px">'
       +'<label style="font-weight:700">A = <input type="number" id="opAInput" step="0.05" min="0" value="'+Number(curA).toFixed(2)+'" aria-label="手动调整 A（输入框）" style="width:92px"></label>'
       +'<span class="company" id="opAMode"></span>'
-      +'<button class="btn ghost small" type="button" id="opAReset">恢复测得 A</button>'
+      +'<button class="mini-link" type="button" id="opAReset">恢复测得 A</button>'
       +'</div></div>';
   }
-  area.innerHTML=srcHtml+calHtml+'<div id="opBody"></div>'
-    +'<p class="uc-note-small">说明：组合由历史周净值与均值-方差假设算出（μ 口径见上方来源面板）；A 来自假设性题目的自测（本金 ¥20,000、持有 1 年的假想情境，真实下单时态度可能不同），可在上方校准区手动试算；最优点由保存的协方差与 μ 加密重解得到，不是离散点的近似。结果是模型输出，不构成投资建议。</p>';
+  area.innerHTML='<div id="opBody"></div>'+calHtml+srcHtml;
   var rf=$("opRefresh");if(rf)rf.addEventListener("click",function(){preserveScroll(renderOp);});
   opRenderBody();
   var slider=$("opASlider"),aInput=$("opAInput");
@@ -5002,16 +4880,15 @@ function opRenderBody(){
   var box=$("opBody");if(!box||!opCtx)return;
   var f=opCtx.f,u=opCtx.u,dense=opCtx.dense,html="";
   if(opCal.manualA!==null&&isFinite(opCal.manualA)){
-    html=opCaseHtml(f,opCal.manualA,"最优组合 · 手动 A = "+fmtA(opCal.manualA),dense,true);
+    html=opCaseHtml(f,opCal.manualA,"最佳组合 · 手动 A = "+fmtA(opCal.manualA),dense,true);
   }else if(u.consistent&&u.A!==null&&u.A!==undefined&&isFinite(u.A)){
-    html=opCaseHtml(f,u.A,"最优组合 · 测得 A = "+fmtA(u.A),dense,false);
+    html=opCaseHtml(f,u.A,"最佳组合",dense,false);
   }else{
     var lo=Math.min(u.A1,u.A2), hi=Math.max(u.A1,u.A2);
-    html='<div class="uc-warn"><h3 style="margin:0 0 6px">A 是区间：两次测得的风险态度不一致</h3>'
-      +'<p style="margin:0">测评里 A1 = '+fmtA(u.A1)+' 与 A2 = '+fmtA(u.A2)+' 相差 '+fmtA(Math.abs(u.A1-u.A2))+'，没有合并成一个数'+(u.doubtful?'（且标了「区间存疑」）':'')+'。下面分别用区间两端各自加密求解、各给一个最优组合并排展示：<b>两次测得的风险态度不一致，组合在两者之间</b>——你的真实偏好对应的组合应介于这两个组合之间。也可以在上方校准区填一个你认可的 A，只看一个组合。</p></div>'
+    html='<p style="margin:0 0 12px">A 为区间 '+fmtA(lo)+' – '+fmtA(hi)+'，两端各算一个组合：</p>'
       +'<div class="op-grid">'
-      +opCaseHtml(f,lo,"区间下端 · A = "+fmtA(lo)+"（更能承受波动）",dense,false)
-      +opCaseHtml(f,hi,"区间上端 · A = "+fmtA(hi)+"（更厌恶风险）",dense,false)
+      +opCaseHtml(f,lo,"A = "+fmtA(lo)+"（更能承受波动）",dense,false)
+      +opCaseHtml(f,hi,"A = "+fmtA(hi)+"（更厌恶风险）",dense,false)
       +'</div>';
   }
   box.innerHTML=html;
@@ -5020,14 +4897,70 @@ function opRenderBody(){
   });
   var mode=$("opAMode");
   if(mode)mode.textContent=opCal.manualA!==null
-    ? "当前使用：手动 A = "+fmtA(opCal.manualA)+"（测得 A 未改动）"
-    : "当前使用：测得 A";
+    ? "手动 A = "+fmtA(opCal.manualA)
+    : "测得 A";
 }
 function opOpen(){showView("optimal");renderOp();}
-var opEntryBtn=$("opEntryBtn");if(opEntryBtn)opEntryBtn.addEventListener("click",opOpen);
+/* 首页状态行：测过/算过直接显示结果，重新入口只留小字；未做才显示开始按钮 */
+function homeRowHtml(title,result,act){
+  return '<div class="status-main"><div class="status-title">'+title+'</div><div class="status-result">'+result+'</div></div>'
+    +(act?'<div class="status-act">'+act+'</div>':"");
+}
+function renderHomeStatus(){
+  var ucEl=$("homeUc"),efEl=$("homeEf"),opEl=$("homeOp");
+  if(!ucEl||!efEl||!opEl)return;
+  var u=opReadUc(),f=opReadEf();
+  if(u){
+    var aTxt=(u.consistent&&u.A!==null&&u.A!==undefined)
+      ? '<b>A = '+fmtA(u.A)+'</b> · '+esc(ucRiskLabel(u.A))
+      : '<b>A '+fmtA(Math.min(u.A1,u.A2))+' – '+fmtA(Math.max(u.A1,u.A2))+'</b> · 两次测得不一致';
+    ucEl.innerHTML=homeRowHtml("风险测评",aTxt,
+      '<button class="mini-link" type="button" id="homeUcView">查看</button><button class="mini-link" type="button" id="homeUcRedo">重新测评</button>');
+  }else{
+    ucEl.innerHTML=homeRowHtml("风险测评","未测评",'<button class="btn" type="button" id="homeUcStart">开始测评</button>');
+  }
+  if(f){
+    efEl.innerHTML=homeRowHtml("组合边界",
+      '<b>'+f.funds.length+' 只基金</b> · 最小方差 E(r) '+efPct(f.gmv.ret)+' · σ '+efPctPlain(f.gmv.sigma),
+      '<button class="mini-link" type="button" id="homeEfView">查看</button><button class="mini-link" type="button" id="homeEfRedo">重新计算</button>');
+  }else{
+    efEl.innerHTML=homeRowHtml("组合边界","未计算",'<button class="btn" type="button" id="homeEfStart">选基金计算</button>');
+  }
+  if(u&&f){
+    if(u.consistent&&u.A!==null&&u.A!==undefined&&isFinite(u.A)){
+      var best=opBestDense(opDenseFrontier(f),u.A);
+      var rows=f.funds.map(function(x,i){return {name:x.name,w:best.pt.weights[i]||0};})
+        .filter(function(r){return r.w>0.0005;}).sort(function(a,b){return b.w-a.w;});
+      var top=rows.slice(0,3).map(function(r){return esc(r.name)+' '+(r.w*100).toFixed(0)+'%';}).join(' · ');
+      if(rows.length>3)top+=' · …';
+      opEl.innerHTML=homeRowHtml("最佳组合",'<b>'+top+'</b><div class="company">E(r) '+efPct(best.pt.ret)+' · σ '+efPctPlain(best.pt.sigma)+'</div>',
+        '<button class="mini-link" type="button" id="homeOpView">查看组合</button>');
+    }else{
+      opEl.innerHTML=homeRowHtml("最佳组合",'<b>A 区间 '+fmtA(Math.min(u.A1,u.A2))+' – '+fmtA(Math.max(u.A1,u.A2))+'</b> · 两端组合',
+        '<button class="mini-link" type="button" id="homeOpView">查看组合</button>');
+    }
+  }else if(u||f){
+    opEl.innerHTML=homeRowHtml("最佳组合","还差"+(u?"组合边界":"风险测评"),
+      '<button class="btn" type="button" id="homeOpNext">'+(u?"去算边界":"去测评")+'</button>');
+  }else{
+    opEl.innerHTML=homeRowHtml("最佳组合","完成前两步后生成","");
+  }
+  function bind(id,fn){var b=$(id);if(b)b.addEventListener("click",fn);}
+  bind("homeUcStart",function(){ucOpen();});
+  bind("homeUcView",function(){ucOpen();});
+  bind("homeUcRedo",function(){showView("utility");ucStartQuiz();});
+  bind("homeEfStart",function(){showView("frontier");renderEf();loadFundsIndex();});
+  bind("homeEfView",function(){showView("frontier");renderEf();loadFundsIndex();});
+  bind("homeEfRedo",function(){showView("frontier");renderEf();loadFundsIndex();setTimeout(function(){anchorUnderNav($("efPickPanel"));},60);});
+  bind("homeOpView",function(){opOpen();});
+  bind("homeOpNext",function(){if(u){showView("frontier");renderEf();loadFundsIndex();}else ucOpen();});
+}
+window.renderHomeStatus=renderHomeStatus;
 document.querySelectorAll(".tab").forEach(function(t){
   if(t.getAttribute("data-view")==="optimal")t.addEventListener("click",function(){renderOp();});
+  if(t.getAttribute("data-view")==="managers")t.addEventListener("click",function(){renderHomeStatus();});
 });
+renderHomeStatus();
 renderOp();
 </script>
 </body>
