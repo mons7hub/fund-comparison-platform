@@ -1031,6 +1031,24 @@ function rebuildFundIdx(list){
 /* ---------- data access ---------- */
 function getDetail(code){return LIVE.detail[code]||SNAP.details[code]||null;}
 function getRank(ft,sc){return LIVE.rank[ft+":"+sc]||(SNAP.rankings?SNAP.rankings[ft+":"+sc]:null)||null;}
+/* 排行行补齐经理/类型：快照已打包 managerId/managerName/type；此处兜底直连排行
+   先于经理索引到手、或快照缺字段时，索引到手后回填，避免经理列显示「—」 */
+function enrichRankRows(rows){
+  var changed=0;
+  if(!rows)return changed;
+  rows.forEach(function(r){
+    if(!r.managerName){var mg=FUND_MGR[r.code];if(mg){r.managerId=mg.id;r.managerName=mg.name;changed++;}}
+    if(!r.type){var ix=FUND_BY_CODE_IDX[r.code];if(ix&&ix.type){r.type=ix.type;changed++;}}
+  });
+  return changed;
+}
+function enrichAllRankRows(){
+  var changed=0;
+  if(SNAP.rankings)Object.keys(SNAP.rankings).forEach(function(k){changed+=enrichRankRows(SNAP.rankings[k]&&SNAP.rankings[k].rows);});
+  Object.keys(LIVE.rank).forEach(function(k){changed+=enrichRankRows(LIVE.rank[k]&&LIVE.rank[k].rows);});
+  if(typeof fundFull!=="undefined")changed+=enrichRankRows(fundFull.rows);
+  return changed;
+}
 function setLiveStatus(msg){
   var el=$("liveStatus");if(el)el.innerHTML='<span class="live-dot"></span>'+esc(msg);
 }
@@ -3633,9 +3651,10 @@ function loadManagersJson(){
       m.fundCodes.forEach(function(c){if(!FUND_MGR[c])FUND_MGR[c]={id:m.id,name:m.name};});
     });
     LIVE.managersLoaded=true;
+    enrichAllRankRows();
     preserveScroll(function(){
       renderFundRank();
-      renderCatRank();
+      renderCat();
       if($("view-mgrfull").classList.contains("active"))renderMgrFull();
       if($("view-fundfull").classList.contains("active"))renderFundFull();
       refreshSearchIfOpen();
@@ -3655,6 +3674,10 @@ function loadFundsIndex(){
       var fi=(rows||[]).map(function(a){return {code:a[0],name:a[1],type:a[2],pinyin:a[3]||""};});
       rebuildFundIdx(fi);
     }
+    if(enrichAllRankRows())preserveScroll(function(){
+      renderFundRank();renderCat();
+      if($("view-fundfull").classList.contains("active"))renderFundFull();
+    });
     refreshSearchIfOpen();
     syncCompareUI();
   }).catch(function(){fundsIndexPromise=null;});
